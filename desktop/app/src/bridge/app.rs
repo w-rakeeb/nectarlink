@@ -30,6 +30,8 @@ pub mod qobject {
         type QStringList = cxx_qt_lib::QStringList;
         include!("cxx-qt-lib/qstring.h");
         type QString = cxx_qt_lib::QString;
+        include!("cxx-qt-lib/qcolor.h");
+        type QColor = cxx_qt_lib::QColor;
         include!("cxx-qt-lib/qmap.h");
         type QMap_QString_QVariant = cxx_qt_lib::QMap<cxx_qt_lib::QMapPair_QString_QVariant>;
         include!("cxx-qt-lib/qlist.h");
@@ -495,6 +497,20 @@ pub mod qobject {
         /// comes back; does nothing elsewhere.
         #[qinvokable]
         fn set_dock_visible(self: &AppController, visible: bool);
+        /// Uses the live QML theme for native Windows popups.
+        #[qinvokable]
+        fn set_menu_palette(
+            self: &AppController,
+            surface: &QColor,
+            text: &QColor,
+            secondary: &QColor,
+            disabled: &QColor,
+            hover: &QColor,
+            hover_text: &QColor,
+            outline: &QColor,
+            radius: i32,
+            dark: bool,
+        );
         /// Loads a guide topic from `docs/guide/<doc_name>.md` (or built-in guide text) into the in-app reader sheet.
         #[qinvokable]
         fn open_guide_doc(self: Pin<&mut AppController>, doc_name: &QString);
@@ -2845,6 +2861,41 @@ impl qobject::AppController {
             Ok(()) => show_message(tr!("App", "Copied to clipboard.")),
             Err(_) => show_message(tr!("App", "Could not copy to the clipboard.")),
         }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn set_menu_palette(
+        &self,
+        surface: &cxx_qt_lib::QColor,
+        text: &cxx_qt_lib::QColor,
+        secondary: &cxx_qt_lib::QColor,
+        disabled: &cxx_qt_lib::QColor,
+        hover: &cxx_qt_lib::QColor,
+        hover_text: &cxx_qt_lib::QColor,
+        outline: &cxx_qt_lib::QColor,
+        radius: i32,
+        dark: bool,
+    ) {
+        #[cfg(windows)]
+        {
+            use windows::Win32::Foundation::COLORREF;
+            let native = |color: &cxx_qt_lib::QColor| {
+                COLORREF(color.red() as u32 | (color.green() as u32) << 8 | (color.blue() as u32) << 16)
+            };
+            tray::set_menu_palette(tray::MenuPalette {
+                surface: native(surface),
+                text: native(text),
+                secondary: native(secondary),
+                disabled: native(disabled),
+                hover: native(hover),
+                hover_text: native(hover_text),
+                outline: native(outline),
+                radius: radius.clamp(1, 12),
+                dark,
+            });
+        }
+        #[cfg(not(windows))]
+        let _ = (surface, text, secondary, disabled, hover, hover_text, outline, radius, dark);
     }
 
     pub fn set_dock_visible(&self, visible: bool) {

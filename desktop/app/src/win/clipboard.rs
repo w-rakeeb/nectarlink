@@ -45,6 +45,9 @@ use windows::{
     core::{HSTRING, w},
 };
 
+#[path = "photo_clipboard.rs"]
+pub(crate) mod photos;
+
 /// Standard clipboard formats.
 const CF_DIB: u32 = 8;
 const CF_UNICODETEXT: u32 = 13;
@@ -477,24 +480,28 @@ fn write_clipboard_image(mime: &str, bytes: &[u8], received: bool) -> Result<(),
     Ok(())
 }
 
-/// Copies `data` into a global block and hands it to the clipboard, which
-/// must be open.
-fn set_block(format: u32, data: &[u8]) -> Result<(), String> {
-    // SAFETY: the block is sized for `data`; ownership passes to the
-    // clipboard only when SetClipboardData succeeds (it's freed otherwise).
+/// Allocates a Windows clipboard block, which the caller must hand off or free.
+fn global_block(data: &[u8]) -> windows::core::Result<HGLOBAL> {
+    // SAFETY: we lock the block before copying exactly the allocated length.
     unsafe {
-        let block = GlobalAlloc(GMEM_MOVEABLE, data.len()).map_err(|e| e.to_string())?;
+        let block = GlobalAlloc(GMEM_MOVEABLE, data.len())?;
         let target = GlobalLock(block).cast::<u8>();
         if target.is_null() {
             let _ = GlobalFree(Some(block));
-            return Err("can't lock memory".into());
+            return Err(windows::Win32::Foundation::E_OUTOFMEMORY.into());
         }
         std::ptr::copy_nonoverlapping(data.as_ptr(), target, data.len());
         let _ = GlobalUnlock(block);
-        if let Err(e) = SetClipboardData(format, Some(HANDLE(block.0))) {
-            let _ = GlobalFree(Some(block));
-            return Err(e.to_string());
-        }
+        Ok(block)
+    }
+}
+
+fn set_block(format: u32, data: &[u8]) -> Result<(), String> {
+    let block = global_block(data).map_err(|e| e.to_string())?;
+    // SAFETY: the clipboard is open and takes ownership only on success.
+    if let Err(e) = unsafe { SetClipboardData(format, Some(HANDLE(block.0))) } {
+        let _ = unsafe { GlobalFree(Some(block)) };
+        return Err(e.to_string());
     }
     Ok(())
 }

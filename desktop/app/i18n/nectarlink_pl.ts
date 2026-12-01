@@ -9621,6 +9621,66 @@ Wymagania
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
         <translation>Nie udało się skopiować zdjęcia. Znajdziesz je w Downloads\Nectarlink.</translation>
     </message>
+    <message>
+        <location filename="rust_strings.h" line="509"/>
+        <source>Couldn't download all selected items. The phone originals were kept.</source>
+        <translation>Nie udało się pobrać wszystkich elementów. Oryginały pozostały w telefonie.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="511"/>
+        <source>Couldn't prepare the clipboard. Downloaded items are in Downloads.</source>
+        <translation>Nie udało się przygotować schowka. Pliki znajdziesz w folderze Pobrane.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="512"/>
+        <source>Couldn't set the clipboard. The phone originals were kept.</source>
+        <translation>Nie udało się zapisać w schowku. Oryginały pozostały w telefonie.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="513"/>
+        <source>Cut to clipboard. Paste into a folder in File Explorer to move the originals.</source>
+        <translation>Wycięto pliki. Wklej je do folderu w Eksploratorze plików, aby przenieść oryginały.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="516"/>
+        <source>Move stopped after saving %1 of %2 items. The phone originals were kept.</source>
+        <translation>Przenoszenie przerwano po zapisaniu %1 z %2 elementów. Oryginały pozostały w telefonie.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="517"/>
+        <source>Moved %1 items to %2.</source>
+        <translation>Przeniesiono elementy (%1) do %2.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="522"/>
+        <source>Save stopped after %1 of %2 items.</source>
+        <translation>Zapisywanie przerwano po %1 z %2 elementów.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="524"/>
+        <source>Saved to %1. Check the phone's trash to confirm which originals were moved.</source>
+        <translation>Zapisano w %1. Sprawdź w koszu telefonu, które oryginały zostały przeniesione.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="525"/>
+        <source>Saved to %1. Moved %2 of %3 originals to the phone's trash.</source>
+        <translation>Zapisano w %1. Do kosza telefonu przeniesiono %2 z %3 oryginałów.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="526"/>
+        <source>Select at most %1 items at once.</source>
+        <translation>Zaznacz maksymalnie %1 elementów naraz.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="527"/>
+        <source>Select at most %1 items to share at once.</source>
+        <translation>Zaznacz maksymalnie %1 elementów do udostępnienia.</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="534"/>
+        <source>Windows</source>
+        <translation>Windows</translation>
+    </message>
 </context>
 <context>
     <name>PhotosPage</name>
@@ -9918,6 +9978,134 @@ Wymagania
         <location filename="../qml/pages/PhotosPage.qml" line="1446"/>
         <source>Select photo</source>
         <translation>Zaznacz zdjęcie</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="919"/>
+        <source>%1 selected · limit reached</source>
+        <translation>Zaznaczono %1 · osiągnięto limit</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1414"/>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1403"/>
+        <source>%1% · %2 / %3</source>
+        <translation>%1% · %2 / %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1405"/>
+        <source>%1/s</source>
+        <translation>%1/s</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1404"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="1404"/>
+        <source>0 B</source>
+        <translation>0 B</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1361"/>
+        <source>Batch %1/%2 · %3 saved · %4 queued</source>
+        <translation>Partia %1/%2 · zapisano %3 · w kolejce %4</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1438"/>
+        <source>Cancel transfer</source>
+        <translation>Anuluj przesyłanie</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="472"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="947"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="1528"/>
+        <source>Cut</source>
+        <translation>Wytnij</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="497"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="632"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="646"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="992"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="1566"/>
+        <source>Move</source>
+        <translation>Przenieś</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="568"/>
+        <source>Move %1 selected items to the phone's trash.</source>
+        <translation>Przenieś %1 zaznaczonych elementów do kosza telefonu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1339"/>
+        <source>Moving %1 items</source>
+        <translation>Przenoszenie elementów (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1431"/>
+        <source>Pause</source>
+        <translation>Wstrzymaj</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1401"/>
+        <source>Paused</source>
+        <translation>Wstrzymano</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1369"/>
+        <source>Preparing or finishing photos…</source>
+        <translation>Przygotowywanie lub kończenie przesyłania zdjęć…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1431"/>
+        <source>Resume</source>
+        <translation>Wznów</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="638"/>
+        <source>Save %1 selected items to %2, then move the originals to the phone's trash.</source>
+        <translation>Zapisz wybrane elementy (%1) w %2, a następnie przenieś oryginały do kosza telefonu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1340"/>
+        <source>Saving %1 items</source>
+        <translation>Zapisywanie elementów (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="928"/>
+        <source>Select first %1</source>
+        <translation>Zaznacz pierwsze %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="929"/>
+        <source>Select loaded (%1)</source>
+        <translation>Zaznacz wczytane (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1350"/>
+        <source>To %1</source>
+        <translation>Do %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1413"/>
+        <source>Transfer progress</source>
+        <translation>Postęp przesyłania</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1320"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="1341"/>
+        <source>Transfers</source>
+        <translation>Przesyłanie</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1341"/>
+        <source>Transfers · %1</source>
+        <translation>Przesyłanie · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1402"/>
+        <source>Waiting for %1</source>
+        <translation>Oczekiwanie na %1</translation>
     </message>
 </context>
 <context>

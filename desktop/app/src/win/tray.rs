@@ -7,6 +7,9 @@
 //! and Qt's event loop dispatches its messages. The one exception is the
 //! low-level mouse hook for the wheel and the flyout, in `tray_hook`.
 
+mod menu;
+pub(crate) use menu::{Palette as MenuPalette, set_palette as set_menu_palette};
+
 use std::{
     cell::{Cell, RefCell},
     sync::{
@@ -41,19 +44,16 @@ use windows::{
                 SHQueryUserNotificationState, Shell_NotifyIconGetRect, Shell_NotifyIconW,
             },
             WindowsAndMessaging::{
-                AppendMenuW, BringWindowToTop, CreateIconIndirect, CreatePopupMenu, CreateWindowExW,
-                DefWindowProcW, DestroyIcon, DestroyMenu, DestroyWindow, EVENT_SYSTEM_FOREGROUND,
-                GW_HWNDNEXT, GWL_EXSTYLE, GetClassNameW, GetCursorPos, GetForegroundWindow, GetSystemMetrics,
-                GetTopWindow, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextW,
-                GetWindowThreadProcessId, HICON, HMENU, HWND_TOPMOST, ICONINFO, IsIconic, IsWindow,
-                IsWindowVisible, KillTimer, MF_GRAYED, MF_SEPARATOR, MF_STRING, PostMessageW,
-                RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON, SW_RESTORE, SWP_NOACTIVATE,
-                SWP_NOMOVE, SWP_NOSIZE, SendMessageW, SetForegroundWindow, SetTimer, SetWindowLongW,
-                SetWindowPos, ShowWindow, TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenuEx,
+                BringWindowToTop, CreateIconIndirect, CreateWindowExW, DefWindowProcW, DestroyIcon,
+                DestroyWindow, EVENT_SYSTEM_FOREGROUND, GW_HWNDNEXT, GWL_EXSTYLE, GetClassNameW,
+                GetCursorPos, GetForegroundWindow, GetSystemMetrics, GetTopWindow, GetWindow, GetWindowLongW,
+                GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON, HWND_TOPMOST, ICONINFO,
+                IsIconic, IsWindow, IsWindowVisible, KillTimer, PostMessageW, RegisterClassExW,
+                RegisterWindowMessageW, SM_CXSMICON, SW_RESTORE, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
+                SendMessageW, SetForegroundWindow, SetTimer, SetWindowLongW, SetWindowPos, ShowWindow,
                 WINDOW_EX_STYLE, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_APP, WM_CONTEXTMENU,
-                WM_HOTKEY, WM_LBUTTONDBLCLK, WM_MBUTTONUP, WM_MOUSEMOVE, WM_NULL, WM_POWERBROADCAST,
-                WM_SETTINGCHANGE, WM_TIMER, WNDCLASSEXW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
-                WS_POPUP,
+                WM_HOTKEY, WM_LBUTTONDBLCLK, WM_MBUTTONUP, WM_MOUSEMOVE, WM_POWERBROADCAST, WM_SETTINGCHANGE,
+                WM_TIMER, WNDCLASSEXW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
             },
         },
     },
@@ -900,48 +900,77 @@ fn emit(event: TrayEvent) {
     });
 }
 
+/// Called on the UI thread. Keyboard coordinates are window-local Qt pixels.
+pub(crate) fn app_context_menu(
+    items: &[Option<(u32, &str, bool)>],
+    icons: &[String],
+    at_cursor: bool,
+    x: i32,
+    y: i32,
+) -> u32 {
+    use windows::Win32::{
+        Foundation::POINT,
+        Graphics::Gdi::ClientToScreen,
+        UI::{
+            HiDpi::GetDpiForWindow, Input::KeyboardAndMouse::GetActiveWindow,
+            WindowsAndMessaging::GetCursorPos,
+        },
+    };
+
+    // SAFETY: GetActiveWindow only returns a window from this UI thread. Each
+    // coordinate API receives an initialized, writable POINT.
+    let (hwnd, point) = unsafe {
+        let hwnd = GetActiveWindow();
+        if hwnd.is_invalid() {
+            return 0;
+        }
+        let mut point = POINT::default();
+        if at_cursor {
+            if GetCursorPos(&mut point).is_err() {
+                return 0;
+            }
+        } else {
+            let scale = f64::from(GetDpiForWindow(hwnd)) / 96.0;
+            point =
+                POINT { x: (f64::from(x) * scale).round() as i32, y: (f64::from(y) * scale).round() as i32 };
+            if !ClientToScreen(hwnd, &mut point).as_bool() {
+                return 0;
+            }
+        }
+        (hwnd, point)
+    };
+    menu::show(hwnd, point, items, icons, false)
+}
+
 fn show_menu(hwnd: HWND, x: i32, y: i32) {
     let Some(labels) = LABELS.with(|l| l.borrow().clone()) else { return };
     record_foreground_window();
-    let to_wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<u16>>();
-    let (open, find, quit) = (to_wide(&labels.open), to_wide(&labels.find_phone), to_wide(&labels.quit));
-    let now_playing = to_wide(&labels.now_playing);
-    let palette = to_wide(&labels.command_palette);
-    let shelf = to_wide(&labels.shelf);
-    let take_photo = to_wide(&labels.take_photo);
-    let scan_doc = to_wide(&labels.scan_document);
-    let link = to_wide(&labels.open_link);
-    let pause = to_wide(if crate::notifications::paused() {
+    let can_find = CAN_FIND_PHONE.with(Cell::get);
+    let pause = if crate::notifications::paused() {
         &labels.resume_notifications
     } else {
         &labels.pause_notifications
-    });
-    menus_follow_dark_mode();
-    // SAFETY: the menu and strings outlive TrackPopupMenuEx; the menu is
-    // destroyed afterwards. SetForegroundWindow/WM_NULL are the documented
-    // way to make the menu close when clicking elsewhere.
-    let command = unsafe {
-        let Ok(menu): windows::core::Result<HMENU> = CreatePopupMenu() else { return };
-        let find_flags = if CAN_FIND_PHONE.with(Cell::get) { MF_STRING } else { MF_STRING | MF_GRAYED };
-        let _ = AppendMenuW(menu, find_flags, CMD_TAKE_PHOTO as usize, PCWSTR(take_photo.as_ptr()));
-        let _ = AppendMenuW(menu, find_flags, CMD_SCAN_DOCUMENT as usize, PCWSTR(scan_doc.as_ptr()));
-        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
-        let _ = AppendMenuW(menu, MF_STRING, CMD_OPEN as usize, PCWSTR(open.as_ptr()));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_NOW_PLAYING as usize, PCWSTR(now_playing.as_ptr()));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_COMMAND_PALETTE as usize, PCWSTR(palette.as_ptr()));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_SHELF as usize, PCWSTR(shelf.as_ptr()));
-        let _ = AppendMenuW(menu, find_flags, CMD_FIND_PHONE as usize, PCWSTR(find.as_ptr()));
-        let _ = AppendMenuW(menu, find_flags, CMD_OPEN_LINK as usize, PCWSTR(link.as_ptr()));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_PAUSE_NOTIFICATIONS as usize, PCWSTR(pause.as_ptr()));
-        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
-        let _ = AppendMenuW(menu, MF_STRING, CMD_QUIT as usize, PCWSTR(quit.as_ptr()));
-        let _ = SetForegroundWindow(hwnd);
-        let command =
-            TrackPopupMenuEx(menu, (TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_BOTTOMALIGN).0, x, y, hwnd, None);
-        let _ = PostMessageW(Some(hwnd), WM_NULL, WPARAM(0), LPARAM(0));
-        let _ = DestroyMenu(menu);
-        command.0 as u32
     };
+    let command = menu::show(
+        hwnd,
+        windows::Win32::Foundation::POINT { x, y },
+        &[
+            Some((CMD_TAKE_PHOTO, &labels.take_photo, can_find)),
+            Some((CMD_SCAN_DOCUMENT, &labels.scan_document, can_find)),
+            None,
+            Some((CMD_OPEN, &labels.open, true)),
+            Some((CMD_NOW_PLAYING, &labels.now_playing, true)),
+            Some((CMD_COMMAND_PALETTE, &labels.command_palette, true)),
+            Some((CMD_SHELF, &labels.shelf, true)),
+            Some((CMD_FIND_PHONE, &labels.find_phone, can_find)),
+            Some((CMD_OPEN_LINK, &labels.open_link, can_find)),
+            Some((CMD_PAUSE_NOTIFICATIONS, pause, true)),
+            None,
+            Some((CMD_QUIT, &labels.quit, true)),
+        ],
+        &[],
+        true,
+    );
     match command {
         CMD_TAKE_PHOTO => emit(TrayEvent::TakePhoto),
         CMD_SCAN_DOCUMENT => emit(TrayEvent::ScanDocument),

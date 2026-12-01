@@ -16,6 +16,7 @@ ListModel {
     property string albums: "[]"
     property string saveFolder: ""
     property string busyItem: ""
+    property string downloadProgress: "{}"
     property var deleted: []
 
     function fill(n) {
@@ -74,7 +75,9 @@ ListModel {
     function selectAlbum(id) {}
     function saveItems(ids, folder) {}
     function shareItems(ids) {}
-    function copyItem(id) {}
+    function copyItems(ids, cut) {}
+    function moveItems(ids, phone) { return true }
+    function selectionLimit() { return 500 }
     function openItem(id) {}
     function chooseSaveFolder(folder) {}
     function needThumb(id) {}
