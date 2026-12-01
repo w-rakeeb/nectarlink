@@ -77,7 +77,9 @@ Tap the controller button at the top of **Control PC** to use your phone as a ga
 - Several phones can each be a controller at once, up to four.
 - If you put the phone down or it loses the connection, the PC lets go of every button within a second.
 
-On Windows, if the PC doesn't have ViGEmBus yet, the Gamepad says so: install it on the PC, then tap **Try again**.
+Tap **Xbox** or **PlayStation** to switch between the two on-screen layouts. The layout does not change the controller type seen by the PC.
+
+On Windows, NectarLink's remote controller connection uses ViGEmBus. If the PC doesn't have it, install it and tap **Try again**, or choose **Bluetooth** on a phone that supports Bluetooth HID Device. Pair the phone in the computer's Bluetooth settings, then select the computer in NectarLink. Keep the controller screen open while playing. Bluetooth uses a generic controller, so compatibility depends on the game.
 
 ### 2. Typing on Your Phone from Your PC Keyboard (Without Mirroring)
 

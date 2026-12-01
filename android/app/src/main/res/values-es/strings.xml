@@ -429,6 +429,14 @@
     <string name="remote_air_hold">Mantén pulsado para apuntar a %1$s</string>
     <string name="remote_air_active">Moviendo el puntero en %1$s · inclina el teléfono o toca para hacer clic</string>
     <string name="remote_air_hint">Mantén pulsado el panel e inclina el teléfono para mover el puntero · Toca el panel para hacer clic · Arrastra dos dedos para desplazarte</string>
+    <string name="gamepad_bluetooth_mode">Bluetooth</string>
+    <string name="gamepad_bluetooth_name">Mando Bluetooth de NectarLink</string>
+    <string name="gamepad_bluetooth_permission">Se necesita acceso a Bluetooth</string>
+    <string name="gamepad_bluetooth_allow">Permitir dispositivos cercanos</string>
+    <string name="gamepad_bluetooth_turn_on">Activar Bluetooth</string>
+    <string name="gamepad_bluetooth_unavailable">Mando Bluetooth no disponible</string>
+    <string name="gamepad_bluetooth_pick_host">Elige un ordenador emparejado. Para uno nuevo, haz visible el teléfono y añádelo en los ajustes de Bluetooth del ordenador.</string>
+    <string name="gamepad_bluetooth_pair">Hacer visible</string>
     <string name="gamepad_open">Mando</string>
     <string name="gamepad_title">Mando para %1$s</string>
     <string name="gamepad_close">Cerrar</string>
