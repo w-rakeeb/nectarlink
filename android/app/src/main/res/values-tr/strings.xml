@@ -410,14 +410,6 @@
     <string name="remote_air_hold">%1$s üzerinde nişan almak için basılı tutun</string>
     <string name="remote_air_active">%1$s üzerinde hareket ediyor · telefonu eğin veya tıklamak için dokunun</string>
     <string name="remote_air_hint">İşaretçiyi hareket ettirmek için alana basılı tutup telefonu eğin · Tıklamak için alana dokunun · Kaydırmak için iki parmakla sürükleyin</string>
-    <string name="gamepad_bluetooth_mode">Bluetooth</string>
-    <string name="gamepad_bluetooth_name">NectarLink Bluetooth oyun kumandası</string>
-    <string name="gamepad_bluetooth_permission">Bluetooth erişimi gerekiyor</string>
-    <string name="gamepad_bluetooth_allow">Yakındaki cihazlara izin ver</string>
-    <string name="gamepad_bluetooth_turn_on">Bluetooth’u aç</string>
-    <string name="gamepad_bluetooth_unavailable">Bluetooth oyun kumandası kullanılamıyor</string>
-    <string name="gamepad_bluetooth_pick_host">Eşleştirilmiş bir bilgisayar seçin. Yeni bir bilgisayar için telefonu görünür yapın ve bilgisayarın Bluetooth ayarlarından ekleyin.</string>
-    <string name="gamepad_bluetooth_pair">Görünür yap</string>
     <string name="gamepad_open">Oyun kumandası</string>
     <string name="gamepad_title">%1$s için oyun kumandası</string>
     <string name="gamepad_close">Kapat</string>
@@ -1743,7 +1735,15 @@
     <string name="chat_file_missing">Bu cihazda yok</string>
     <string name="chat_file_options">Dosya seçenekleri</string>
     <string name="timeline_filter_notes">Notlar</string>
+
+
+
+    <string name="gamepad_bluetooth_mode">Bluetooth</string>
+    <string name="gamepad_bluetooth_name">NectarLink Bluetooth oyun kumandası</string>
+    <string name="gamepad_bluetooth_permission">Bluetooth erişimi gerekiyor</string>
+    <string name="gamepad_bluetooth_allow">Yakındaki cihazlara izin ver</string>
+    <string name="gamepad_bluetooth_turn_on">Bluetooth’u aç</string>
+    <string name="gamepad_bluetooth_unavailable">Bluetooth oyun kumandası kullanılamıyor</string>
+    <string name="gamepad_bluetooth_pick_host">Eşleştirilmiş bir bilgisayar seçin. Yeni bir bilgisayar için telefonu görünür yapın ve bilgisayarın Bluetooth ayarlarından ekleyin.</string>
+    <string name="gamepad_bluetooth_pair">Görünür yap</string>
 </resources>
-
-
-

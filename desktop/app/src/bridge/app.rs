@@ -180,6 +180,9 @@ pub mod qobject {
         #[qproperty(QString, highlight_target)]
         type AppController = super::AppControllerRust;
 
+        #[qinvokable]
+        fn quit_preview(self: Pin<&mut AppController>);
+
         /// Enables or disables LocalSend LAN discovery and file sharing.
         #[qinvokable]
         fn toggle_localsend(self: Pin<&mut AppController>, enabled: bool);
@@ -1388,6 +1391,11 @@ fn ring_device(device: DeviceId, on: bool) {
 }
 
 impl qobject::AppController {
+    pub fn quit_preview(self: Pin<&mut Self>) {
+        request_quit();
+    }
+
+
     fn refresh(mut self: Pin<&mut Self>) {
         let hub = &core_host::host().hub;
         let current_idx = *self.current_device();

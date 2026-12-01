@@ -420,14 +420,6 @@
     <string name="remote_air_hold">Утримуйте, щоб цілитися на %1$s</string>
     <string name="remote_air_active">Рух на %1$s · нахиляйте телефон або торкніться, щоб клацнути</string>
     <string name="remote_air_hint">Утримуйте панель і нахиляйте телефон, щоб рухати вказівник · Торкніться панелі, щоб клацнути · Тягніть двома пальцями, щоб прокручувати</string>
-    <string name="gamepad_bluetooth_mode">Bluetooth</string>
-    <string name="gamepad_bluetooth_name">Геймпад NectarLink через Bluetooth</string>
-    <string name="gamepad_bluetooth_permission">Потрібен доступ до Bluetooth</string>
-    <string name="gamepad_bluetooth_allow">Дозволити пристрої поблизу</string>
-    <string name="gamepad_bluetooth_turn_on">Увімкнути Bluetooth</string>
-    <string name="gamepad_bluetooth_unavailable">Геймпад Bluetooth недоступний</string>
-    <string name="gamepad_bluetooth_pick_host">Виберіть спарений комп’ютер. Для нового комп’ютера зробіть телефон видимим і додайте його в налаштуваннях Bluetooth комп’ютера.</string>
-    <string name="gamepad_bluetooth_pair">Зробити видимим</string>
     <string name="gamepad_open">Геймпад</string>
     <string name="gamepad_title">Геймпад для %1$s</string>
     <string name="gamepad_close">Закрити</string>
@@ -1759,7 +1751,15 @@
     <string name="chat_file_missing">Немає на цьому пристрої</string>
     <string name="chat_file_options">Дії з файлом</string>
     <string name="timeline_filter_notes">Нотатки</string>
+
+
+
+    <string name="gamepad_bluetooth_mode">Bluetooth</string>
+    <string name="gamepad_bluetooth_name">Геймпад NectarLink через Bluetooth</string>
+    <string name="gamepad_bluetooth_permission">Потрібен доступ до Bluetooth</string>
+    <string name="gamepad_bluetooth_allow">Дозволити пристрої поблизу</string>
+    <string name="gamepad_bluetooth_turn_on">Увімкнути Bluetooth</string>
+    <string name="gamepad_bluetooth_unavailable">Геймпад Bluetooth недоступний</string>
+    <string name="gamepad_bluetooth_pick_host">Виберіть спарений комп’ютер. Для нового комп’ютера зробіть телефон видимим і додайте його в налаштуваннях Bluetooth комп’ютера.</string>
+    <string name="gamepad_bluetooth_pair">Зробити видимим</string>
 </resources>
-
-
-

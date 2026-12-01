@@ -441,9 +441,11 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
      * two nodes with one identity, which kept taking the PC from each other.
      */
     fun start() {
+        if (app.nectarlink.android.ui.Preferences.isPreviewQuit(context)) return
         val token = startGuard.beginStart()
         scope.launch(Dispatchers.IO) {
             lifecycleMutex.withLock {
+                if (app.nectarlink.android.ui.Preferences.isPreviewQuit(context)) return@withLock
                 if (startGuard.isCancelled(token) || node != null || startJob?.isActive == true) return@withLock
                 activeStartSeq = token.startSeq
                 val currentRun = Job()
@@ -692,9 +694,9 @@ class Core(context: Context, private val scope: CoroutineScope) : EventListener 
      * Sets status back to [CoreStatus.Starting] and clears node references.
      * Non-blocking and safe to call from any thread.
      */
-    fun stop() {
+    fun stop(): Job {
         val stopSeq = startGuard.recordStop()
-        scope.launch(Dispatchers.IO) {
+        return scope.launch(Dispatchers.IO) {
             lifecycleMutex.withLock {
                 if (activeStartSeq > stopSeq) return@withLock
                 val activeJob = startJob

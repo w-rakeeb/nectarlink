@@ -1048,6 +1048,16 @@ NativeWindow {
                     Component.onCompleted: window.addCaptionHole(paletteTopBtn)
                 }
                 IconButton {
+                    id: quitPreview
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: window.page === "settings"
+                    iconPath: Icons.power
+                    text: qsTr("Quit app")
+                    label: qsTr("Quit NectarLink and stop background services")
+                    onClicked: quitSheet.open()
+                    Component.onCompleted: window.addCaptionHole(quitPreview)
+                }
+                IconButton {
                     id: timelineTopBtn
                     anchors.verticalCenter: parent.verticalCenter
                     visible: (window.page === "home" || window.page === "timeline") && AppController.hasDevices
@@ -1289,6 +1299,28 @@ NativeWindow {
                 item.running = Qt.binding(() => pairingSheet.opened)
                 item.finished.connect(() => pairingSheet.close())
                 item.cancelled.connect(() => pairingSheet.close())
+            }
+        }
+    }
+
+    Sheet {
+        id: quitSheet
+        cardWidth: 400
+        onOpenedChanged: if (!opened && quitPreview.visible) quitPreview.forceActiveFocus()
+        Column {
+            width: parent.width
+            spacing: 14
+            Txt { text: qsTr("Quit NectarLink?"); role: "headline" }
+            Txt {
+                width: parent.width
+                wrapMode: Text.Wrap
+                text: qsTr("This closes the app and stops its background activity.")
+            }
+            Row {
+                anchors.right: parent.right
+                spacing: 8
+                Button { variant: "text"; text: qsTr("Cancel"); enabled: quitSheet.opened; onClicked: quitSheet.close() }
+                Button { text: qsTr("Quit"); enabled: quitSheet.opened; onClicked: AppController.quitPreview() }
             }
         }
     }

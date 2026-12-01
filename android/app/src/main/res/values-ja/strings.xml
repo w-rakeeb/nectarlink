@@ -405,14 +405,6 @@
     <string name="remote_air_hold">長押しして %1$s を操作</string>
     <string name="remote_air_active">%1$s 上を移動中 · スマートフォンを傾けるかタップしてクリック</string>
     <string name="remote_air_hint">パッドを押したままスマートフォンを傾けてポインターを動かします · パッドをタップしてクリックします · 2 本の指でドラッグしてスクロールします</string>
-    <string name="gamepad_bluetooth_mode">Bluetooth</string>
-    <string name="gamepad_bluetooth_name">NectarLink Bluetooth ゲームパッド</string>
-    <string name="gamepad_bluetooth_permission">Bluetooth へのアクセスが必要です</string>
-    <string name="gamepad_bluetooth_allow">付近のデバイスを許可</string>
-    <string name="gamepad_bluetooth_turn_on">Bluetooth をオンにする</string>
-    <string name="gamepad_bluetooth_unavailable">Bluetooth ゲームパッドは利用できません</string>
-    <string name="gamepad_bluetooth_pick_host">ペア設定済みの PC を選んでください。新しい PC では、このスマートフォンを検出可能にして、PC の Bluetooth 設定から追加してください。</string>
-    <string name="gamepad_bluetooth_pair">検出可能にする</string>
     <string name="gamepad_open">ゲームパッド</string>
     <string name="gamepad_title">%1$s 用ゲームパッド</string>
     <string name="gamepad_close">閉じる</string>
@@ -1734,7 +1726,15 @@
     <string name="chat_file_missing">このデバイスにはありません</string>
     <string name="chat_file_options">ファイルのオプション</string>
     <string name="timeline_filter_notes">メモ</string>
+
+
+
+    <string name="gamepad_bluetooth_mode">Bluetooth</string>
+    <string name="gamepad_bluetooth_name">NectarLink Bluetooth ゲームパッド</string>
+    <string name="gamepad_bluetooth_permission">Bluetooth へのアクセスが必要です</string>
+    <string name="gamepad_bluetooth_allow">付近のデバイスを許可</string>
+    <string name="gamepad_bluetooth_turn_on">Bluetooth をオンにする</string>
+    <string name="gamepad_bluetooth_unavailable">Bluetooth ゲームパッドは利用できません</string>
+    <string name="gamepad_bluetooth_pick_host">ペア設定済みの PC を選んでください。新しい PC では、このスマートフォンを検出可能にして、PC の Bluetooth 設定から追加してください。</string>
+    <string name="gamepad_bluetooth_pair">検出可能にする</string>
 </resources>
-
-
-
