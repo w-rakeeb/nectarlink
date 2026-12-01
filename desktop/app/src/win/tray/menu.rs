@@ -216,7 +216,7 @@ fn icon_mask(path: &str, size: i32) -> Vec<u8> {
     let image = crate::bridge::native::ffi::decode_image(svg.as_bytes());
     match image.get(8..) {
         Some(pixels) if pixels.len() == (size * size * 4) as usize => {
-            pixels.chunks_exact(4).map(|pixel| pixel[3]).collect()
+            pixels.as_chunks::<4>().0.iter().map(|pixel| pixel[3]).collect()
         }
         _ => Vec::new(),
     }

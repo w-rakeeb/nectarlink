@@ -202,8 +202,9 @@ QtObject {
         value: Theme.dark ? Qt.ColorScheme.Dark : Qt.ColorScheme.Light
     }
 
-    readonly property var menuPalette: [Theme.menuSurface, Theme.surfaceContent, Theme.surfaceContentVariant, Theme.menuDisabled,
-        Theme.menuHighlight, Theme.menuHighlightContent, Theme.outlineVariant, Theme.radiusSm, Theme.dark]
+    readonly property var menuPalette: [[Theme.menuSurface, Theme.surfaceContent, Theme.surfaceContentVariant,
+        Theme.menuDisabled, Theme.menuHighlight, Theme.menuHighlightContent, Theme.outlineVariant],
+        Theme.radiusSm, Theme.dark]
     onMenuPaletteChanged: {
         if (Qt.platform.os === "windows")
             AppController.setMenuPalette(...menuPalette)

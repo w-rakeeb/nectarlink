@@ -2248,6 +2248,7 @@ fn trash_after_save(phone: DeviceId, ids: Vec<String>, folder: String, finish_ga
     });
 }
 
+#[cfg(windows)]
 fn finish_move(phone: DeviceId, message: String) {
     gallery_state(|s| {
         if s.device == Some(phone) {
