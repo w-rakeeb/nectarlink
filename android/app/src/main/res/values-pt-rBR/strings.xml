@@ -411,6 +411,14 @@
     <string name="remote_air_hold">Mantenha pressionado para apontar para %1$s</string>
     <string name="remote_air_active">Movendo o ponteiro em %1$s · incline o celular ou toque para clicar</string>
     <string name="remote_air_hint">Mantenha o dedo na área de controle e incline o celular para mover o ponteiro · toque para clicar · arraste com dois dedos para rolar</string>
+    <string name="gamepad_bluetooth_mode">Bluetooth</string>
+    <string name="gamepad_bluetooth_name">Controle Bluetooth do NectarLink</string>
+    <string name="gamepad_bluetooth_permission">É necessário acesso ao Bluetooth</string>
+    <string name="gamepad_bluetooth_allow">Permitir dispositivos por perto</string>
+    <string name="gamepad_bluetooth_turn_on">Ativar Bluetooth</string>
+    <string name="gamepad_bluetooth_unavailable">Controle Bluetooth indisponível</string>
+    <string name="gamepad_bluetooth_pick_host">Escolha um computador pareado. Para um novo computador, deixe o celular visível e adicione-o nas configurações de Bluetooth do computador.</string>
+    <string name="gamepad_bluetooth_pair">Deixar visível</string>
     <string name="gamepad_open">Controle</string>
     <string name="gamepad_title">Controle para %1$s</string>
     <string name="gamepad_close">Fechar</string>

@@ -412,6 +412,14 @@
     <string name="remote_air_hold">Hold to aim at %1$s</string>
     <string name="remote_air_active">Moving on %1$s · tilt phone or tap to click</string>
     <string name="remote_air_hint">Hold the pad and tilt your phone to move the pointer · Tap the pad to click · Drag two fingers to scroll</string>
+    <string name="gamepad_bluetooth_mode">Bluetooth</string>
+    <string name="gamepad_bluetooth_name">NectarLink Bluetooth Gamepad</string>
+    <string name="gamepad_bluetooth_permission">Bluetooth access is needed</string>
+    <string name="gamepad_bluetooth_allow">Allow Nearby devices</string>
+    <string name="gamepad_bluetooth_turn_on">Turn on Bluetooth</string>
+    <string name="gamepad_bluetooth_unavailable">Bluetooth gamepad unavailable</string>
+    <string name="gamepad_bluetooth_pick_host">Choose a paired computer. For a new computer, make this phone discoverable and add it in the computer’s Bluetooth settings.</string>
+    <string name="gamepad_bluetooth_pair">Make discoverable</string>
     <string name="gamepad_open">Gamepad</string>
     <string name="gamepad_title">Gamepad for %1$s</string>
     <string name="gamepad_close">Close</string>

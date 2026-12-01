@@ -3,6 +3,7 @@ package app.nectarlink.android.ui.remote
 
 import android.app.Activity
 import android.content.pm.ActivityInfo
+import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -30,6 +32,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,14 +77,14 @@ private const val PAD_REPEAT_MS = 100L
 private const val STICK_CLICK_MS = 300L
 
 /** Where each control sits for a screen of one size, in pixels. */
-private class PadLayout(size: IntSize, density: Float) {
+private class PadLayout(size: IntSize, density: Float, val playStation: Boolean) {
     val w = size.width.toFloat()
     val h = size.height.toFloat()
     private val unit = min(h, w * 0.5f)
     val stickRadius = unit * 0.15f
-    val leftStick = Offset(w * 0.15f, h * 0.55f)
-    val rightStick = Offset(w * 0.66f, h * 0.78f)
-    val dpad = Offset(w * 0.34f, h * 0.78f)
+    val leftStick = if (playStation) Offset(w * 0.33f, h * 0.78f) else Offset(w * 0.15f, h * 0.55f)
+    val rightStick = Offset(w * (if (playStation) 0.67f else 0.66f), h * 0.78f)
+    val dpad = if (playStation) Offset(w * 0.15f, h * 0.55f) else Offset(w * 0.34f, h * 0.78f)
     val dpadRadius = unit * 0.15f
     val face = Offset(w * 0.85f, h * 0.55f)
     val faceSpread = unit * 0.125f
@@ -143,8 +146,8 @@ private sealed interface Touch {
 
 /**
  * The phone as a game controller for [device] (#442): landscape, full screen, with two
- * sticks, a d-pad, A B X Y, bumpers, triggers, Back, Home and Start. The PC sees an Xbox
- * controller. Each finger works on its own, so thumbs on a stick and a button at once work.
+ * sticks, a d-pad, face buttons, bumpers and triggers. The layout is independent of
+ * the connection. Each finger works on its own, so a stick and a button work together.
  */
 @Composable
 internal fun GamepadScreen(device: Device, core: Core, onClose: () -> Unit) {
@@ -170,10 +173,20 @@ internal fun GamepadScreen(device: Device, core: Core, onClose: () -> Unit) {
     var pad by remember { mutableStateOf(PadSnapshot()) }
     var access by remember(device.id) { mutableStateOf<Core.PadAccess?>(null) }
     var attempt by remember { mutableIntStateOf(0) }
+    var playStation by rememberSaveable { mutableStateOf(false) }
+    var bluetoothMode by rememberSaveable { mutableStateOf(false) }
     val latestPad by rememberUpdatedState(pad)
 
+    val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+        .currentStateFlow.collectAsState()
+    val onScreen = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
+    val bluetooth = if (Build.VERSION.SDK_INT >= 28 && bluetoothMode) {
+        BluetoothGamepadConnection(onScreen) { bluetoothMode = false }
+    } else null
+
     // Plug the controller in, and keep asking while the PC hasn't allowed it yet.
-    LaunchedEffect(device.id, device.online, attempt) {
+    LaunchedEffect(device.id, device.online, attempt, onScreen, bluetoothMode) {
+        if (!onScreen || bluetoothMode) return@LaunchedEffect
         if (!device.online) {
             access = Core.PadAccess.Offline
             return@LaunchedEffect
@@ -189,17 +202,9 @@ internal fun GamepadScreen(device: Device, core: Core, onClose: () -> Unit) {
     }
     // Only while the controller is on screen: after Home or with the screen off, the
     // PC's controller is unplugged and nothing more is sent; coming back plugs it in again.
-    val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-        .currentStateFlow.collectAsState()
-    val onScreen = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
-    val allowed = access == Core.PadAccess.Allowed && onScreen
+    val allowed = !bluetoothMode && access == Core.PadAccess.Allowed && onScreen
     val sending by rememberUpdatedState(allowed)
-    LaunchedEffect(device.id, onScreen) {
-        if (!onScreen) {
-            pad = PadSnapshot()
-            core.remotePadOff(device.id)
-        }
-    }
+    val bluetoothSending by rememberUpdatedState(bluetooth)
     // Each change goes from the touch handler as it happens (below). This repeats the
     // newest every 100 ms, so a lost one is made up for and the PC lets go if the phone
     // goes quiet.
@@ -210,12 +215,12 @@ internal fun GamepadScreen(device: Device, core: Core, onClose: () -> Unit) {
             delay(PAD_REPEAT_MS)
         }
     }
-    DisposableEffect(device.id) {
-        onDispose { core.remotePadOff(device.id) }
+    DisposableEffect(device.id, bluetoothMode, onScreen) {
+        onDispose { if (!bluetoothMode && onScreen) core.remotePadOff(device.id) }
     }
 
     var size by remember { mutableStateOf(IntSize.Zero) }
-    val layout = remember(size, density) { PadLayout(size, density) }
+    val layout = remember(size, density, playStation) { PadLayout(size, density, playStation) }
     val touches = remember { HashMap<PointerId, Touch>() }
     // Bumped when a finger lands or lifts, so a stick's ring follows the thumb at once.
     var touchCount by remember { mutableIntStateOf(0) }
@@ -280,10 +285,13 @@ internal fun GamepadScreen(device: Device, core: Core, onClose: () -> Unit) {
                 .fillMaxSize()
                 .onSizeChanged { size = it }
                 .semantics { contentDescription = padDesc }
-                .pointerInput(layout) {
-                    // A new layout (the screen turned): fingers from before don't hold anything.
+                .pointerInput(layout, onScreen, bluetoothMode, bluetooth?.connected) {
                     touches.clear()
+                    lastStickUp.clear()
+                    touchCount = 0
                     pad = PadSnapshot()
+                    if (Build.VERSION.SDK_INT >= 28) bluetoothSending?.send(pad)
+                    if (sending) core.remotePad(device.id, pad, coalesce = false)
                     awaitPointerEventScope {
                         while (true) {
                             val event = awaitPointerEvent()
@@ -326,6 +334,7 @@ internal fun GamepadScreen(device: Device, core: Core, onClose: () -> Unit) {
                                     view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
                                 }
                                 pad = after
+                                if (Build.VERSION.SDK_INT >= 28) bluetoothSending?.send(after)
                                 if (sending) {
                                     val buttonsChanged = after.buttons != before.buttons ||
                                         after.lt != before.lt || after.rt != before.rt
@@ -342,18 +351,30 @@ internal fun GamepadScreen(device: Device, core: Core, onClose: () -> Unit) {
             drawPad(layout, pad, touches.values.filterIsInstance<Touch.Stick>(), colors, textMeasurer)
         }
 
-        FilledTonalIconButton(
-            onClick = onClose,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 12.dp)
-                .size(40.dp),
+        Row(
+            Modifier.align(Alignment.TopCenter).padding(top = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.gamepad_close))
+            FilterChip(
+                selected = playStation,
+                onClick = { playStation = !playStation },
+                label = { Text(if (playStation) "PlayStation" else "Xbox") },
+            )
+            if (Build.VERSION.SDK_INT >= 28) {
+                FilterChip(
+                    selected = bluetoothMode,
+                    onClick = { bluetoothMode = !bluetoothMode },
+                    label = { Text(stringResource(R.string.gamepad_bluetooth_mode)) },
+                )
+            }
+            FilledTonalIconButton(onClick = onClose, modifier = Modifier.size(40.dp)) {
+                Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.gamepad_close))
+            }
         }
 
         val status = access
-        if (status != Core.PadAccess.Allowed) {
+        if (!bluetoothMode && status != Core.PadAccess.Allowed) {
             PadStatus(device, status, onRetry = { attempt++ }, onClose = onClose)
         }
     }
@@ -436,10 +457,10 @@ private fun DrawScope.drawPad(
         drawCircle(line, radius, center, style = stroke)
     }
 
-    shoulder(layout.lt, "LT", pad.lt > 0)
-    shoulder(layout.lb, "LB", pad.buttons and PadSnapshot.LB != 0)
-    shoulder(layout.rb, "RB", pad.buttons and PadSnapshot.RB != 0)
-    shoulder(layout.rt, "RT", pad.rt > 0)
+    shoulder(layout.lt, if (layout.playStation) "L2" else "LT", pad.lt > 0)
+    shoulder(layout.lb, if (layout.playStation) "L1" else "LB", pad.buttons and PadSnapshot.LB != 0)
+    shoulder(layout.rb, if (layout.playStation) "R1" else "RB", pad.buttons and PadSnapshot.RB != 0)
+    shoulder(layout.rt, if (layout.playStation) "R2" else "RT", pad.rt > 0)
 
     // Back (two windows), Home, Start (three lines).
     val s = layout.smallRadius
@@ -479,7 +500,11 @@ private fun DrawScope.drawPad(
     drawRoundRect(line, Offset(d.x - arm, d.y - thick / 2), Size(arm * 2, thick), CornerRadius(thick * 0.2f), style = stroke)
 
     // A B X Y.
-    val names = mapOf(PadSnapshot.A to "A", PadSnapshot.B to "B", PadSnapshot.X to "X", PadSnapshot.Y to "Y")
+    val names = if (layout.playStation) {
+        mapOf(PadSnapshot.A to "×", PadSnapshot.B to "○", PadSnapshot.X to "□", PadSnapshot.Y to "△")
+    } else {
+        mapOf(PadSnapshot.A to "A", PadSnapshot.B to "B", PadSnapshot.X to "X", PadSnapshot.Y to "Y")
+    }
     for ((bit, center) in layout.faces) {
         val pressed = pad.buttons and bit != 0
         round(center, layout.faceRadius, pressed)
