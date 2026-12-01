@@ -8389,6 +8389,26 @@ Nó cần gì
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
         <translation>Không thể sao chép ảnh. Ảnh đang ở Downloads\Nectarlink.</translation>
     </message>
+    <message>
+        <source>Move incomplete. The phone originals were kept.</source>
+        <translation>Chưa chuyển xong. Các bản gốc vẫn còn trên điện thoại.</translation>
+    </message>
+    <message>
+        <source>Select at most %1 items to move at once.</source>
+        <translation>Chọn tối đa %1 mục để chuyển cùng lúc.</translation>
+    </message>
+    <message>
+        <source>Moved %1 items to %2.</source>
+        <translation>Đã chuyển %1 mục vào %2.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Moved %2 of %3 originals to the phone's trash.</source>
+        <translation>Đã lưu vào %1. Đã chuyển %2 trong số %3 bản gốc vào thùng rác của điện thoại.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Check the phone's trash to confirm which originals were moved.</source>
+        <translation>Đã lưu vào %1. Hãy kiểm tra thùng rác của điện thoại để xem bản gốc nào đã được chuyển.</translation>
+    </message>
 </context>
 <context>
     <name>PhotosPage</name>
@@ -8686,6 +8706,14 @@ Nó cần gì
         <location filename="../qml/pages/PhotosPage.qml" line="1446"/>
         <source>Select photo</source>
         <translation>Chọn ảnh</translation>
+    </message>
+    <message>
+        <source>Move to PC</source>
+        <translation>Chuyển sang PC</translation>
+    </message>
+    <message>
+        <source>Save %1 selected items to %2, then move the originals to the phone's trash.</source>
+        <translation>Lưu %1 mục đã chọn vào %2, sau đó chuyển các bản gốc vào thùng rác của điện thoại.</translation>
     </message>
 </context>
 <context>

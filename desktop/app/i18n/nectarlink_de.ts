@@ -8429,6 +8429,26 @@ Voraussetzungen
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
         <translation>Das Foto konnte nicht kopiert werden. Es liegt unter Downloads\Nectarlink.</translation>
     </message>
+    <message>
+        <source>Move incomplete. The phone originals were kept.</source>
+        <translation>Verschieben unvollständig. Die Originale sind noch auf dem Telefon.</translation>
+    </message>
+    <message>
+        <source>Select at most %1 items to move at once.</source>
+        <translation>Wähle höchstens %1 Elemente zum gleichzeitigen Verschieben aus.</translation>
+    </message>
+    <message>
+        <source>Moved %1 items to %2.</source>
+        <translation>%1 Elemente nach %2 verschoben.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Moved %2 of %3 originals to the phone's trash.</source>
+        <translation>In %1 gespeichert. %2 von %3 Originalen wurden in den Papierkorb des Telefons verschoben.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Check the phone's trash to confirm which originals were moved.</source>
+        <translation>In %1 gespeichert. Prüfe im Papierkorb des Telefons, welche Originale verschoben wurden.</translation>
+    </message>
 </context>
 <context>
     <name>PhotosPage</name>
@@ -8726,6 +8746,14 @@ Voraussetzungen
         <location filename="../qml/pages/PhotosPage.qml" line="1446"/>
         <source>Select photo</source>
         <translation>Foto auswählen</translation>
+    </message>
+    <message>
+        <source>Move to PC</source>
+        <translation>Auf den PC verschieben</translation>
+    </message>
+    <message>
+        <source>Save %1 selected items to %2, then move the originals to the phone's trash.</source>
+        <translation>%1 ausgewählte Elemente in %2 speichern und die Originale anschließend in den Papierkorb des Telefons verschieben.</translation>
     </message>
 </context>
 <context>

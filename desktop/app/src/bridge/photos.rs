@@ -144,6 +144,9 @@ pub mod qobject {
         #[cxx_name = "saveItems"]
         fn save_items(self: &Photos, ids: &QStringList, folder_url: &QString);
         #[qinvokable]
+        #[cxx_name = "moveItems"]
+        fn move_items(self: &Photos, ids: &QStringList, phone: &QString) -> bool;
+        #[qinvokable]
         #[cxx_name = "chooseSaveFolder"]
         fn choose_save_folder(self: &Photos, folder_url: &QString);
         #[qinvokable]
@@ -455,6 +458,12 @@ impl qobject::Photos {
             QList::<QString>::from(ids).iter().map(String::from).filter(|id| !id.is_empty()).collect();
         let folder = folder_from_url(folder_url);
         photos::save_items(list, folder);
+    }
+
+    pub fn move_items(&self, ids: &QStringList, phone: &QString) -> bool {
+        let Ok(phone) = String::from(phone).parse() else { return false };
+        let ids = QList::<QString>::from(ids).iter().map(String::from).collect();
+        photos::move_items(ids, phone)
     }
 
     pub fn choose_save_folder(&self, folder_url: &QString) {

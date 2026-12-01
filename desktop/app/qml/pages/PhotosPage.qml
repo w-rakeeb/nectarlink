@@ -330,7 +330,8 @@ Item {
     }
     Shortcut {
         sequence: "Esc"
-        enabled: page.active && (page.viewerIndex >= 0 || page.selectedCount > 0 || page.selectMode)
+        enabled: page.active && !moveSheet.opened
+            && (page.viewerIndex >= 0 || page.selectedCount > 0 || page.selectMode)
         onActivated: {
             if (page.viewerIndex >= 0)
                 page.viewerIndex = -1
@@ -369,6 +370,49 @@ Item {
                 Photos.saveItems(pendingIds, selectedFolder.toString())
                 if (page.viewerIndex < 0)
                     page.clearSelection()
+            }
+        }
+    }
+
+    Sheet {
+        id: moveSheet
+        property var ids: []
+        property string phone: ""
+        property string folder: ""
+
+        function ask(items) {
+            ids = items.slice()
+            phone = page.deviceId
+            folder = Photos.saveFolder
+            open()
+        }
+
+        Column {
+            width: parent.width
+            spacing: 14
+            Txt { text: qsTr("Move to PC"); role: "headline" }
+            Txt {
+                width: parent.width
+                wrapMode: Text.Wrap
+                role: "body"
+                muted: true
+                text: qsTr("Save %1 selected items to %2, then move the originals to the phone's trash.")
+                    .arg(moveSheet.ids.length).arg(moveSheet.folder)
+            }
+            Row {
+                anchors.right: parent.right
+                spacing: 8
+                Button { variant: "text"; text: qsTr("Cancel"); onClicked: moveSheet.close() }
+                Button {
+                    text: qsTr("Move to PC")
+                    enabled: !Photos.saving && Photos.status === "ready"
+                        && page.deviceId === moveSheet.phone && Photos.saveFolder === moveSheet.folder
+                    onClicked: {
+                        if (Photos.moveItems(moveSheet.ids, moveSheet.phone) && page.viewerIndex < 0)
+                            page.clearSelection()
+                        moveSheet.close()
+                    }
+                }
             }
         }
     }
@@ -611,7 +655,10 @@ Item {
             Row {
                 anchors.left: parent.left
                 anchors.leftMargin: 12
+                anchors.right: selectionActions.left
+                anchors.rightMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
+                clip: true
                 spacing: 8
                 visible: page.selectedCount > 0 || page.selectMode
 
@@ -631,7 +678,7 @@ Item {
                 }
                 Button {
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: !gridPane.compactBar || page.selectedCount === 0
+                    visible: gridPane.width >= 760 || page.selectedCount === 0
                     variant: "text"
                     size: "sm"
                     // Selection stops at 500 (selectAllLoaded): say so past that.
@@ -641,6 +688,7 @@ Item {
             }
 
             Row {
+                id: selectionActions
                 anchors.right: parent.right
                 anchors.rightMargin: 16
                 anchors.verticalCenter: parent.verticalCenter
@@ -724,6 +772,26 @@ Item {
                         saveToFolderPicker.pendingIds = page.selectedIds.slice()
                         saveToFolderPicker.open()
                     }
+                }
+
+                Button {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: page.selectedCount > 0 && gridPane.width >= 680
+                    variant: "tonal"
+                    size: "sm"
+                    text: qsTr("Move to PC")
+                    enabled: Photos.status === "ready" && !Photos.saving
+                    onClicked: moveSheet.ask(page.selectedIds)
+                }
+
+                IconButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: page.selectedCount > 0 && gridPane.width < 680
+                    tonal: true
+                    iconPath: Icons.send
+                    label: qsTr("Move to PC")
+                    enabled: Photos.status === "ready" && !Photos.saving
+                    onClicked: moveSheet.ask(page.selectedIds)
                 }
             }
 
@@ -1116,6 +1184,15 @@ Item {
                             saveToFolderPicker.open()
                         }
                     }
+                }
+
+                Button {
+                    anchors.verticalCenter: parent.verticalCenter
+                    variant: "tonal"
+                    size: "sm"
+                    text: qsTr("Move to PC")
+                    enabled: page.viewedItem !== null && Photos.status === "ready" && !Photos.saving
+                    onClicked: if (page.viewedItem) moveSheet.ask([page.viewedItem.id])
                 }
             }
 

@@ -1352,7 +1352,6 @@ impl qobject::AppController {
         request_quit();
     }
 
-
     fn refresh(mut self: Pin<&mut Self>) {
         let hub = &core_host::host().hub;
         let current_idx = *self.current_device();

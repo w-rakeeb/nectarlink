@@ -511,6 +511,8 @@ impl cxx_qt::Initialize for qobject::Preferences {
     fn initialize(mut self: Pin<&mut Self>) {
         let settings = Settings::load(&core_host::host().data_dir);
         settings.apply_runtime();
+        #[cfg(windows)]
+        crate::win::tray::set_color_mode(settings.color_mode);
         self.as_mut().set_theme(QString::from(settings.theme.name()));
         self.as_mut().set_seed(QString::from(&settings.seed));
         self.as_mut().set_color_mode(QString::from(match settings.color_mode {
@@ -648,7 +650,14 @@ impl cxx_qt::Initialize for qobject::Preferences {
         // rewrite the file).
         self.as_mut().on_theme_changed(|p| p.save()).release();
         self.as_mut().on_seed_changed(|p| p.save()).release();
-        self.as_mut().on_color_mode_changed(|p| p.save()).release();
+        self.as_mut()
+            .on_color_mode_changed(|p| {
+                let settings = p.current_settings();
+                #[cfg(windows)]
+                crate::win::tray::set_color_mode(settings.color_mode);
+                save_in_background(settings);
+            })
+            .release();
         self.as_mut().on_amoled_changed(|p| p.save()).release();
         self.as_mut().on_backdrop_changed(|p| p.save()).release();
         self.as_mut().on_comb_motion_changed(|p| p.save()).release();

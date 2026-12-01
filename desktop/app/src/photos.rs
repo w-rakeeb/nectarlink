@@ -51,7 +51,7 @@ enum Intent {
     /// Downloaded for the in-app viewer (moved into the gallery cache).
     View { device: DeviceId, item_id: String },
     /// Saved from the gallery to `Downloads\Nectarlink` or a user-chosen folder.
-    GallerySave { ids: Vec<String>, folder: Option<PathBuf> },
+    GallerySave { ids: Vec<String>, folder: Option<PathBuf>, move_from: Option<DeviceId> },
     /// Handed to the system's share sheet; not kept in Downloads.
     Share,
 }
@@ -68,7 +68,7 @@ struct State {
     private: HashMap<String, Instant>,
     /// Incoming transfers that finished lately, in case one finishes
     /// before the phone's answer says which it was.
-    finished: HashMap<String, (Instant, Vec<PathBuf>)>,
+    finished: HashMap<String, (Instant, DeviceId, Option<Vec<PathBuf>>)>,
 }
 
 static STATE: Mutex<Option<State>> = Mutex::new(None);
@@ -249,7 +249,7 @@ fn asked(transfer: String, intent: Intent) {
     let id = transfer.clone();
     let done = state(|s| {
         let now = Instant::now();
-        s.finished.retain(|_, (at, _)| now.duration_since(*at) < KEEP_FINISHED);
+        s.finished.retain(|_, (at, _, _)| now.duration_since(*at) < KEEP_FINISHED);
         s.handled.retain(|_, at| now.duration_since(*at) < KEEP_FINISHED);
         s.private.retain(|_, at| now.duration_since(*at) < KEEP_PRIVATE);
         if intent != Intent::ToastSave {
@@ -259,7 +259,7 @@ fn asked(transfer: String, intent: Intent) {
             s.private.insert(transfer.clone(), now);
         }
         match s.finished.remove(&transfer) {
-            Some((_, saved)) => Some(saved),
+            Some((_, device, saved)) => Some((device, saved)),
             None => {
                 s.pending.insert(transfer, intent.clone());
                 None
@@ -274,28 +274,18 @@ fn asked(transfer: String, intent: Intent) {
         }
     }
     // Already here: the usual notification came first.
-    if let Some(saved) = done {
-        if let (true, Some(first)) = (intent != Intent::ToastSave, saved.first()) {
+    if let Some((device, saved)) = done {
+        if let (true, Some(first)) = (intent != Intent::ToastSave, saved.as_ref().and_then(|p| p.first())) {
             toast::remove(crate::transfers::TOAST_GROUP, &first.to_string_lossy());
         }
-        deliver(&id, intent, &saved);
+        deliver(&id, device, intent, saved.as_deref().unwrap_or_default());
     }
 }
 
 fn finished(t: &Transfer) {
     let saved = match &t.state {
-        TransferState::Done { saved } => saved.clone(),
-        TransferState::Failed(_) | TransferState::Cancelled => {
-            let removed = state(|s| s.pending.remove(&t.id));
-            if removed.is_some() {
-                gallery_state(|g| {
-                    g.saving = false;
-                    g.busy_item = None;
-                });
-                gallery_changed();
-            }
-            return;
-        }
+        TransferState::Done { saved } => Some(saved.clone()),
+        TransferState::Failed(_) | TransferState::Cancelled => None,
         _ => return,
     };
     let intent = state(|s| {
@@ -309,17 +299,23 @@ fn finished(t: &Transfer) {
                 Some(intent)
             }
             None => {
-                s.finished.insert(t.id.clone(), (now, saved.clone()));
+                s.finished.insert(t.id.clone(), (now, t.device, saved.clone()));
                 None
             }
         }
     });
     if let Some(intent) = intent {
-        deliver(&t.id, intent, &saved);
+        deliver(&t.id, t.device, intent, saved.as_deref().unwrap_or_default());
     }
 }
 
-fn deliver(transfer_id: &str, intent: Intent, saved: &[PathBuf]) {
+fn deliver(transfer_id: &str, device: DeviceId, intent: Intent, saved: &[PathBuf]) {
+    if let Intent::GallerySave { ids, move_from: Some(phone), .. } = &intent
+        && (device != *phone || saved.len() != ids.len())
+    {
+        finish_move(*phone, tr!("Photos", "Move incomplete. The phone originals were kept."));
+        return;
+    }
     let Some(first) = saved.first() else {
         gallery_state(|g| {
             g.saving = false;
@@ -382,7 +378,7 @@ fn deliver(transfer_id: &str, intent: Intent, saved: &[PathBuf]) {
             let files = saved.iter().map(|p| (p.clone(), file_name_of(p))).collect();
             share_ready(stage_for_share(&share_dir(), files, false));
         }
-        Intent::GallerySave { ids, folder } => {
+        Intent::GallerySave { ids, folder, move_from } => {
             let mut final_paths = Vec::with_capacity(saved.len());
             // Ones that couldn't be moved to the chosen folder stay in Downloads.
             let mut not_moved = 0usize;
@@ -390,9 +386,22 @@ fn deliver(transfer_id: &str, intent: Intent, saved: &[PathBuf]) {
                 Some(dir) => {
                     let _ = std::fs::create_dir_all(dir);
                     for src in saved {
+                        if move_from.is_some()
+                            && let Some(parent) = src.parent()
+                            && let Ok(target) = dir.canonicalize()
+                            && parent.canonicalize().is_ok_and(|path| path == target)
+                        {
+                            final_paths.push(src.clone());
+                            continue;
+                        }
                         let name = src.file_name().and_then(|n| n.to_str()).unwrap_or("photo.jpg");
                         let dst = free_path(dir, name);
-                        if dst == *src || move_or_copy(src, &dst).is_ok() {
+                        let placed = if move_from.is_some() {
+                            save_for_move(src, &dst)
+                        } else {
+                            move_or_copy(src, &dst)
+                        };
+                        if placed.is_ok() {
                             final_paths.push(dst);
                         } else {
                             not_moved += 1;
@@ -427,6 +436,14 @@ fn deliver(transfer_id: &str, intent: Intent, saved: &[PathBuf]) {
                     size,
                 );
             }
+            if let Some(phone) = move_from {
+                if not_moved > 0 || final_paths.iter().any(|path| sync_photo(path).is_err()) {
+                    finish_move(phone, tr!("Photos", "Move incomplete. The phone originals were kept."));
+                } else {
+                    trash_after_save(phone, ids, dest_label);
+                }
+                return;
+            }
             gallery_state(|g| {
                 if ids.len() == final_paths.len() {
                     for (id, path) in ids.into_iter().zip(final_paths.iter().cloned()) {
@@ -456,6 +473,21 @@ fn deliver(transfer_id: &str, intent: Intent, saved: &[PathBuf]) {
             }
         }
     }
+}
+
+fn sync_photo(path: &Path) -> std::io::Result<()> {
+    std::fs::OpenOptions::new().write(true).open(path)?.sync_all()
+}
+
+fn save_for_move(src: &Path, dst: &Path) -> std::io::Result<()> {
+    // Reserve the name before copying so another save cannot be overwritten.
+    std::fs::OpenOptions::new().write(true).create_new(true).open(dst)?;
+    if let Err(error) = std::fs::copy(src, dst).and_then(|_| sync_photo(dst)) {
+        let _ = std::fs::remove_file(dst);
+        return Err(error);
+    }
+    let _ = std::fs::remove_file(src);
+    Ok(())
 }
 
 pub(crate) fn move_or_copy(src: &Path, dst: &Path) -> std::io::Result<()> {
@@ -1666,24 +1698,48 @@ pub fn delete_items(ids: Vec<String>) {
 }
 
 pub fn save_items(ids: Vec<String>, folder: Option<PathBuf>) {
+    download_items(ids, folder, None);
+}
+
+pub fn move_items(ids: Vec<String>, phone: DeviceId) -> bool {
+    let limit = nectarlink_protocol::messages::photos::MAX_GET_ITEMS;
+    if ids.len() > limit {
+        show_message(tr!("Photos", "Select at most %1 items to move at once.", limit));
+        return false;
+    }
+    let mut unique = std::collections::HashSet::new();
+    if !ids
+        .iter()
+        .all(|id| nectarlink_protocol::messages::is_valid_photo_id(id) && unique.insert(id.as_str()))
+    {
+        return false;
+    }
+    download_items(ids, None, Some(phone))
+}
+
+fn download_items(ids: Vec<String>, folder: Option<PathBuf>, move_from: Option<DeviceId>) -> bool {
     let ids: Vec<String> = ids.into_iter().filter(|id| !id.is_empty()).collect();
     if ids.is_empty() {
-        return;
+        return false;
     }
+    let Some(node) = core_host::node() else { return false };
     let Some((device, target_folder)) = gallery_state(|s| {
+        let device = s.device?;
+        if move_from.is_some_and(|phone| phone != device || s.saving) {
+            return None;
+        }
         if folder.is_some() {
             s.save_folder = folder.clone();
         }
         s.saving = true;
-        s.device.map(|d| (d, folder.or_else(|| s.save_folder.clone())))
+        Some((device, folder.or_else(|| s.save_folder.clone())))
     }) else {
-        return;
+        return false;
     };
     gallery_changed();
-    let Some(node) = core_host::node() else { return };
     core_host::spawn(async move {
         match node.fetch_photos(device, ids.clone()).await {
-            Ok(transfer) => asked(transfer, Intent::GallerySave { ids, folder: target_folder }),
+            Ok(transfer) => asked(transfer, Intent::GallerySave { ids, folder: target_folder, move_from }),
             Err(e) => {
                 gallery_state(|s| {
                     s.saving = false;
@@ -1694,6 +1750,46 @@ pub fn save_items(ids: Vec<String>, folder: Option<PathBuf>) {
             }
         }
     });
+    true
+}
+
+fn trash_after_save(phone: DeviceId, ids: Vec<String>, folder: String) {
+    core_host::spawn(async move {
+        let asked = ids.len();
+        let result = match core_host::node() {
+            Some(node) => node.photos_delete(phone, ids).await,
+            None => Err(Error::Offline),
+        };
+        let message = match result {
+            Ok(count) if count as usize == asked => tr!("Photos", "Moved %1 items to %2.", count, folder),
+            Ok(count) => tr!(
+                "Photos",
+                "Saved to %1. Moved %2 of %3 originals to the phone's trash.",
+                folder,
+                count,
+                asked
+            ),
+            Err(_) => tr!(
+                "Photos",
+                "Saved to %1. Check the phone's trash to confirm which originals were moved.",
+                folder
+            ),
+        };
+        finish_move(phone, message);
+        if gallery_state(|s| s.device == Some(phone)) {
+            reload_quiet();
+        }
+    });
+}
+
+fn finish_move(phone: DeviceId, message: String) {
+    gallery_state(|s| {
+        if s.device == Some(phone) {
+            s.saving = false;
+        }
+    });
+    gallery_changed();
+    show_message(message);
 }
 
 /// Opens the system's share sheet for these photos or videos, bringing them from
@@ -1919,6 +2015,26 @@ pub fn stage_for_drag(id: &str) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn move_save_preserves_source_and_existing_destination_on_failure() {
+        let dir = tempfile::tempdir().unwrap();
+        let source = dir.path().join("source.jpg");
+        let target = dir.path().join("target.jpg");
+        std::fs::write(&source, b"photo").unwrap();
+        std::fs::write(&target, b"existing").unwrap();
+
+        assert!(save_for_move(&source, &target).is_err());
+        assert_eq!(std::fs::read(&source).unwrap(), b"photo");
+        assert_eq!(std::fs::read(&target).unwrap(), b"existing");
+
+        let target = dir.path().join("target (2).jpg");
+        assert!(save_for_move(&dir.path().join("missing.jpg"), &target).is_err());
+        assert!(!target.exists());
+        save_for_move(&source, &target).unwrap();
+        assert_eq!(std::fs::read(target).unwrap(), b"photo");
+        assert!(!source.exists());
+    }
 
     fn all_rows(v: &View) -> &[ItemRow] {
         match &v.rows {

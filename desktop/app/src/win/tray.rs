@@ -37,21 +37,23 @@ use windows::{
                 NIN_SELECT, NOTIFYICON_VERSION_4, NOTIFYICONDATAW, Shell_NotifyIconW,
             },
             WindowsAndMessaging::{
-                AppendMenuW, BringWindowToTop, CreateIconIndirect, CreatePopupMenu, CreateWindowExW,
-                DefWindowProcW, DestroyIcon, DestroyMenu, DestroyWindow, EVENT_SYSTEM_FOREGROUND,
-                GW_HWNDNEXT, GWL_EXSTYLE, GetClassNameW, GetForegroundWindow, GetSystemMetrics, GetTopWindow,
-                GetWindow, GetWindowLongW, GetWindowTextW, GetWindowThreadProcessId, HICON, HMENU, ICONINFO,
-                IsIconic, IsWindow, IsWindowVisible, MF_GRAYED, MF_SEPARATOR, MF_STRING, PostMessageW,
-                RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON, SW_RESTORE, SendMessageW,
-                SetForegroundWindow, ShowWindow, TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON,
-                TrackPopupMenuEx, WINDOW_EX_STYLE, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_APP,
-                WM_CONTEXTMENU, WM_HOTKEY, WM_LBUTTONDBLCLK, WM_NULL, WM_POWERBROADCAST, WM_SETTINGCHANGE,
+                BringWindowToTop, CreateIconIndirect, CreateWindowExW, DefWindowProcW, DestroyIcon,
+                DestroyWindow, EVENT_SYSTEM_FOREGROUND, GW_HWNDNEXT, GWL_EXSTYLE, GetClassNameW,
+                GetForegroundWindow, GetSystemMetrics, GetTopWindow, GetWindow, GetWindowLongW,
+                GetWindowTextW, GetWindowThreadProcessId, HICON, ICONINFO, IsIconic, IsWindow,
+                IsWindowVisible, PostMessageW, RegisterClassExW, RegisterWindowMessageW, SM_CXSMICON,
+                SW_RESTORE, SendMessageW, SetForegroundWindow, ShowWindow, WINDOW_EX_STYLE,
+                WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_APP, WM_CONTEXTMENU, WM_DRAWITEM,
+                WM_HOTKEY, WM_LBUTTONDBLCLK, WM_MEASUREITEM, WM_POWERBROADCAST, WM_SETTINGCHANGE,
                 WNDCLASSEXW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
             },
         },
     },
     core::{PCWSTR, w},
 };
+
+mod menu;
+pub use menu::set_color_mode;
 
 /// What the user or the system asked for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -694,42 +696,30 @@ fn emit(event: TrayEvent) {
 fn show_menu(hwnd: HWND, x: i32, y: i32) {
     let Some(labels) = LABELS.with(|l| l.borrow().clone()) else { return };
     record_foreground_window();
-    let to_wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<u16>>();
-    let (open, find, quit) = (to_wide(&labels.open), to_wide(&labels.find_phone), to_wide(&labels.quit));
-    let palette = to_wide(&labels.command_palette);
-    let shelf = to_wide(&labels.shelf);
-    let take_photo = to_wide(&labels.take_photo);
-    let scan_doc = to_wide(&labels.scan_document);
-    let link = to_wide(&labels.open_link);
-    let pause = to_wide(if crate::notifications::paused() {
+    let phone = CAN_FIND_PHONE.with(Cell::get);
+    let pause = if crate::notifications::paused() {
         &labels.resume_notifications
     } else {
         &labels.pause_notifications
-    });
-    // SAFETY: the menu and strings outlive TrackPopupMenuEx; the menu is
-    // destroyed afterwards. SetForegroundWindow/WM_NULL are the documented
-    // way to make the menu close when clicking elsewhere.
-    let command = unsafe {
-        let Ok(menu): windows::core::Result<HMENU> = CreatePopupMenu() else { return };
-        let find_flags = if CAN_FIND_PHONE.with(Cell::get) { MF_STRING } else { MF_STRING | MF_GRAYED };
-        let _ = AppendMenuW(menu, find_flags, CMD_TAKE_PHOTO as usize, PCWSTR(take_photo.as_ptr()));
-        let _ = AppendMenuW(menu, find_flags, CMD_SCAN_DOCUMENT as usize, PCWSTR(scan_doc.as_ptr()));
-        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
-        let _ = AppendMenuW(menu, MF_STRING, CMD_OPEN as usize, PCWSTR(open.as_ptr()));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_COMMAND_PALETTE as usize, PCWSTR(palette.as_ptr()));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_SHELF as usize, PCWSTR(shelf.as_ptr()));
-        let _ = AppendMenuW(menu, find_flags, CMD_FIND_PHONE as usize, PCWSTR(find.as_ptr()));
-        let _ = AppendMenuW(menu, find_flags, CMD_OPEN_LINK as usize, PCWSTR(link.as_ptr()));
-        let _ = AppendMenuW(menu, MF_STRING, CMD_PAUSE_NOTIFICATIONS as usize, PCWSTR(pause.as_ptr()));
-        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
-        let _ = AppendMenuW(menu, MF_STRING, CMD_QUIT as usize, PCWSTR(quit.as_ptr()));
-        let _ = SetForegroundWindow(hwnd);
-        let command =
-            TrackPopupMenuEx(menu, (TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_BOTTOMALIGN).0, x, y, hwnd, None);
-        let _ = PostMessageW(Some(hwnd), WM_NULL, WPARAM(0), LPARAM(0));
-        let _ = DestroyMenu(menu);
-        command.0 as u32
     };
+    let command = menu::show(
+        hwnd,
+        x,
+        y,
+        &[
+            (CMD_OPEN, true, &labels.open),
+            (CMD_COMMAND_PALETTE, true, &labels.command_palette),
+            (CMD_SHELF, true, &labels.shelf),
+            (0, false, ""),
+            (CMD_FIND_PHONE, phone, &labels.find_phone),
+            (CMD_TAKE_PHOTO, phone, &labels.take_photo),
+            (CMD_SCAN_DOCUMENT, phone, &labels.scan_document),
+            (CMD_OPEN_LINK, phone, &labels.open_link),
+            (0, false, ""),
+            (CMD_PAUSE_NOTIFICATIONS, true, pause),
+            (CMD_QUIT, true, &labels.quit),
+        ],
+    );
     match command {
         CMD_TAKE_PHOTO => emit(TrayEvent::TakePhoto),
         CMD_SCAN_DOCUMENT => emit(TrayEvent::ScanDocument),
@@ -758,6 +748,10 @@ unsafe extern "system" fn foreground_event_proc(
 
 unsafe extern "system" fn window_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
     match msg {
+        WM_MEASUREITEM | WM_DRAWITEM if wparam.0 == 0 => {
+            // SAFETY: these menu notifications carry the matching live Win32 structure.
+            unsafe { menu::paint_item(msg, lparam) }
+        }
         CALLBACK_MESSAGE => {
             // NOTIFYICON_VERSION_4: the event is in LOWORD(lParam) and the
             // anchor point in wParam.

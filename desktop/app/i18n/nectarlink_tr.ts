@@ -8420,6 +8420,26 @@ Neler gerekir
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
         <translation>Fotoğraf kopyalanamadı. İndirilenler\Nectarlink klasöründe.</translation>
     </message>
+    <message>
+        <source>Move incomplete. The phone originals were kept.</source>
+        <translation>Taşıma tamamlanamadı. Orijinaller telefonda kaldı.</translation>
+    </message>
+    <message>
+        <source>Select at most %1 items to move at once.</source>
+        <translation>Tek seferde taşımak için en fazla %1 öğe seçin.</translation>
+    </message>
+    <message>
+        <source>Moved %1 items to %2.</source>
+        <translation>%1 öğe %2 konumuna taşındı.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Moved %2 of %3 originals to the phone's trash.</source>
+        <translation>%1 konumuna kaydedildi. %3 orijinalin %2 tanesi telefonun çöp kutusuna taşındı.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Check the phone's trash to confirm which originals were moved.</source>
+        <translation>%1 konumuna kaydedildi. Hangi orijinallerin taşındığını telefonun çöp kutusundan kontrol edin.</translation>
+    </message>
 </context>
 <context>
     <name>PhotosPage</name>
@@ -8717,6 +8737,14 @@ Neler gerekir
         <location filename="../qml/pages/PhotosPage.qml" line="1446"/>
         <source>Select photo</source>
         <translation>Fotoğrafı seç</translation>
+    </message>
+    <message>
+        <source>Move to PC</source>
+        <translation>Bilgisayara taşı</translation>
+    </message>
+    <message>
+        <source>Save %1 selected items to %2, then move the originals to the phone's trash.</source>
+        <translation>Seçilen %1 öğeyi %2 konumuna kaydet, ardından orijinalleri telefonun çöp kutusuna taşı.</translation>
     </message>
 </context>
 <context>
