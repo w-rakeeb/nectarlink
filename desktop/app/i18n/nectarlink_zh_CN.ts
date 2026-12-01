@@ -9670,6 +9670,66 @@ What it needs
         <source>Save</source>
         <translation>保存</translation>
     </message>
+    <message>
+        <location filename="rust_strings.h" line="509"/>
+        <source>Couldn't download all selected items. The phone originals were kept.</source>
+        <translation>无法下载所有项目。原始文件仍保留在手机上。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="511"/>
+        <source>Couldn't prepare the clipboard. Downloaded items are in Downloads.</source>
+        <translation>无法准备剪贴板。文件位于下载文件夹。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="512"/>
+        <source>Couldn't set the clipboard. The phone originals were kept.</source>
+        <translation>无法写入剪贴板。原始文件仍保留在手机上。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="513"/>
+        <source>Cut to clipboard. Paste into a folder in File Explorer to move the originals.</source>
+        <translation>已剪切。请在文件资源管理器中粘贴到文件夹以移动原始文件。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="516"/>
+        <source>Move stopped after saving %1 of %2 items. The phone originals were kept.</source>
+        <translation>保存 %2 项中的 %1 项后停止移动。原始文件仍保留在手机上。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="517"/>
+        <source>Moved %1 items to %2.</source>
+        <translation>已将 %1 项移动到 %2。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="522"/>
+        <source>Save stopped after %1 of %2 items.</source>
+        <translation>保存 %2 项中的 %1 项后停止保存。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="524"/>
+        <source>Saved to %1. Check the phone's trash to confirm which originals were moved.</source>
+        <translation>已保存到 %1。请查看手机回收站，确认哪些原文件已被移入。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="525"/>
+        <source>Saved to %1. Moved %2 of %3 originals to the phone's trash.</source>
+        <translation>已保存到 %1。已将 %3 个原文件中的 %2 个移入手机回收站。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="526"/>
+        <source>Select at most %1 items at once.</source>
+        <translation>一次最多选择 %1 项。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="527"/>
+        <source>Select at most %1 items to share at once.</source>
+        <translation>最多选择 %1 项进行分享。</translation>
+    </message>
+    <message>
+        <location filename="rust_strings.h" line="534"/>
+        <source>Windows</source>
+        <translation>Windows</translation>
+    </message>
 </context>
 <context>
     <name>PhotosPage</name>
@@ -9967,6 +10027,134 @@ What it needs
         <location filename="../qml/pages/PhotosPage.qml" line="1446"/>
         <source>Select photo</source>
         <translation>选择照片</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="919"/>
+        <source>%1 selected · limit reached</source>
+        <translation>已选择 %1 个项目 · 已达上限</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1414"/>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1403"/>
+        <source>%1% · %2 / %3</source>
+        <translation>%1% · %2 / %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1405"/>
+        <source>%1/s</source>
+        <translation>%1/s</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1404"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="1404"/>
+        <source>0 B</source>
+        <translation>0 B</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1361"/>
+        <source>Batch %1/%2 · %3 saved · %4 queued</source>
+        <translation>批次 %1/%2 · 已保存 %3 项 · 排队中 %4 项</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1438"/>
+        <source>Cancel transfer</source>
+        <translation>取消传输</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="472"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="947"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="1528"/>
+        <source>Cut</source>
+        <translation>剪切</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="497"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="632"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="646"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="992"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="1566"/>
+        <source>Move</source>
+        <translation>移动</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="568"/>
+        <source>Move %1 selected items to the phone's trash.</source>
+        <translation>将选中的 %1 个项目移至手机回收站。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1339"/>
+        <source>Moving %1 items</source>
+        <translation>正在移动 %1 个项目</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1431"/>
+        <source>Pause</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1401"/>
+        <source>Paused</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1369"/>
+        <source>Preparing or finishing photos…</source>
+        <translation>正在准备照片或完成处理…</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1431"/>
+        <source>Resume</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="638"/>
+        <source>Save %1 selected items to %2, then move the originals to the phone's trash.</source>
+        <translation>将选中的 %1 项保存到 %2，然后将原文件移入手机回收站。</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1340"/>
+        <source>Saving %1 items</source>
+        <translation>正在保存 %1 个项目</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="928"/>
+        <source>Select first %1</source>
+        <translation>选择前 %1 个项目</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="929"/>
+        <source>Select loaded (%1)</source>
+        <translation>选择已加载的项目（%1 项）</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1350"/>
+        <source>To %1</source>
+        <translation>保存到 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1413"/>
+        <source>Transfer progress</source>
+        <translation>传输进度</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1320"/>
+        <location filename="../qml/pages/PhotosPage.qml" line="1341"/>
+        <source>Transfers</source>
+        <translation>传输</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1341"/>
+        <source>Transfers · %1</source>
+        <translation>传输 · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PhotosPage.qml" line="1402"/>
+        <source>Waiting for %1</source>
+        <translation>正在等待 %1</translation>
     </message>
 </context>
 <context>

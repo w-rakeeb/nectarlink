@@ -3,7 +3,7 @@ import QtQuick
 import app.nectarlink
 
 // A pill button. Variants: "fill" (primary action), "tonal", "outline",
-// "text". Sizes: "md" (40 px) and "sm" (32 px). Works with mouse, touch and
+// "text", and "danger". Sizes: "md" (40 px) and "sm" (32 px). Works with mouse, touch and
 // keyboard (Tab to focus, Enter or Space to press).
 FocusScope {
     id: button
@@ -17,6 +17,8 @@ FocusScope {
     readonly property bool small: size === "sm"
     readonly property bool interactive: enabled && !busy
     readonly property color background: {
+        if (variant === "danger")
+            return Theme.errorContainer
         if (Theme.fluent) {
             if (variant === "fill")
                 return mouse.pressed ? Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.80)
@@ -38,6 +40,8 @@ FocusScope {
         return "transparent"
     }
     readonly property color foreground: {
+        if (variant === "danger")
+            return Theme.errorContainerContent
         if (Theme.fluent) {
             if (variant === "fill")
                 return mouse.pressed ? Qt.rgba(Theme.primaryContent.r, Theme.primaryContent.g, Theme.primaryContent.b, 0.70) : Theme.primaryContent
