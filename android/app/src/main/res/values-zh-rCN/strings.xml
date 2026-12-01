@@ -396,14 +396,6 @@
     <string name="remote_air_hold">按住以对准 %1$s</string>
     <string name="remote_air_active">正在 %1$s 上移动 · 倾斜手机或点按以单击</string>
     <string name="remote_air_hint">按住触控区并倾斜手机以移动指针 · 点按触控区以单击 · 双指拖动即可滚动</string>
-    <string name="gamepad_bluetooth_mode">蓝牙</string>
-    <string name="gamepad_bluetooth_name">NectarLink 蓝牙手柄</string>
-    <string name="gamepad_bluetooth_permission">需要蓝牙访问权限</string>
-    <string name="gamepad_bluetooth_allow">允许附近设备</string>
-    <string name="gamepad_bluetooth_turn_on">开启蓝牙</string>
-    <string name="gamepad_bluetooth_unavailable">蓝牙手柄不可用</string>
-    <string name="gamepad_bluetooth_pick_host">选择已配对的电脑。对于新电脑，请让手机可被发现，然后在电脑的蓝牙设置中添加这部手机。</string>
-    <string name="gamepad_bluetooth_pair">设为可发现</string>
     <string name="gamepad_open">手柄</string>
     <string name="gamepad_title">%1$s 的手柄</string>
     <string name="gamepad_close">关闭</string>
@@ -1560,4 +1552,12 @@
     <string name="pc_radio_wifi_off_title">关闭 %1$s 的 WLAN？</string>
     <string name="pc_radio_wifi_off_text">如果这部手机通过 WLAN 连接电脑，连接会断开，需要在电脑上重新打开 WLAN。</string>
     <string name="pc_radio_wifi_off_confirm">关闭</string>
+    <string name="gamepad_bluetooth_mode">蓝牙</string>
+    <string name="gamepad_bluetooth_name">NectarLink 蓝牙手柄</string>
+    <string name="gamepad_bluetooth_permission">需要蓝牙访问权限</string>
+    <string name="gamepad_bluetooth_allow">允许附近设备</string>
+    <string name="gamepad_bluetooth_turn_on">开启蓝牙</string>
+    <string name="gamepad_bluetooth_unavailable">蓝牙手柄不可用</string>
+    <string name="gamepad_bluetooth_pick_host">选择已配对的电脑。对于新电脑，请让手机可被发现，然后在电脑的蓝牙设置中添加这部手机。</string>
+    <string name="gamepad_bluetooth_pair">设为可发现</string>
 </resources>

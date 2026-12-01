@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
+    <string name="preview_app_menu" translatable="false">App options</string>
+    <string name="preview_quit" translatable="false">Quit NectarLink</string>
     <string name="app_name">NectarLink</string>
 
     <!-- Pairing -->
@@ -412,6 +414,10 @@
     <string name="remote_air_hold">Hold to aim at %1$s</string>
     <string name="remote_air_active">Moving on %1$s · tilt phone or tap to click</string>
     <string name="remote_air_hint">Hold the pad and tilt your phone to move the pointer · Tap the pad to click · Drag two fingers to scroll</string>
+    <string name="gamepad_open">Gamepad</string>
+    <string name="gamepad_title">Gamepad for %1$s</string>
+    <string name="gamepad_close">Close</string>
+    <string name="gamepad_retry">Try again</string>
     <string name="gamepad_bluetooth_mode">Bluetooth</string>
     <string name="gamepad_bluetooth_name">NectarLink Bluetooth Gamepad</string>
     <string name="gamepad_bluetooth_permission">Bluetooth access is needed</string>
@@ -420,10 +426,6 @@
     <string name="gamepad_bluetooth_unavailable">Bluetooth gamepad unavailable</string>
     <string name="gamepad_bluetooth_pick_host">Choose a paired computer. For a new computer, make this phone discoverable and add it in the computer’s Bluetooth settings.</string>
     <string name="gamepad_bluetooth_pair">Make discoverable</string>
-    <string name="gamepad_open">Gamepad</string>
-    <string name="gamepad_title">Gamepad for %1$s</string>
-    <string name="gamepad_close">Close</string>
-    <string name="gamepad_retry">Try again</string>
     <string name="gamepad_connecting">Plugging a controller into %1$s…</string>
     <string name="gamepad_offline">%1$s is offline</string>
     <string name="gamepad_failed">Couldn\'t plug a controller into %1$s</string>

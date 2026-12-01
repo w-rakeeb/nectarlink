@@ -21,6 +21,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 class StartupReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (Preferences.isPreviewQuit(context)) return
         val updated = when (intent.action) {
             Intent.ACTION_MY_PACKAGE_REPLACED -> true
             Intent.ACTION_BOOT_COMPLETED -> false

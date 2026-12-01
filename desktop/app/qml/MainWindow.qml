@@ -1047,6 +1047,16 @@ NativeWindow {
                     Component.onCompleted: window.addCaptionHole(paletteTopBtn)
                 }
                 IconButton {
+                    id: quitPreview
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: window.page === "settings"
+                    iconPath: Icons.power
+                    text: qsTr("Quit app")
+                    label: qsTr("Quit NectarLink and stop background services")
+                    onClicked: AppController.quitPreview()
+                    Component.onCompleted: window.addCaptionHole(quitPreview)
+                }
+                IconButton {
                     id: timelineTopBtn
                     anchors.verticalCenter: parent.verticalCenter
                     visible: (window.page === "home" || window.page === "timeline") && AppController.hasDevices

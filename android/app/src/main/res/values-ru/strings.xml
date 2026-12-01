@@ -407,14 +407,6 @@
     <string name="remote_air_hold">Удерживайте, чтобы целиться в %1$s</string>
     <string name="remote_air_active">Движение на %1$s · наклоняйте телефон или нажмите, чтобы щёлкнуть</string>
     <string name="remote_air_hint">Удерживайте панель и наклоняйте телефон, чтобы двигать указатель · Нажмите на панель, чтобы щёлкнуть · Проведите двумя пальцами для прокрутки</string>
-    <string name="gamepad_bluetooth_mode">Bluetooth</string>
-    <string name="gamepad_bluetooth_name">Геймпад NectarLink по Bluetooth</string>
-    <string name="gamepad_bluetooth_permission">Требуется доступ к Bluetooth</string>
-    <string name="gamepad_bluetooth_allow">Разрешить устройства поблизости</string>
-    <string name="gamepad_bluetooth_turn_on">Включить Bluetooth</string>
-    <string name="gamepad_bluetooth_unavailable">Геймпад Bluetooth недоступен</string>
-    <string name="gamepad_bluetooth_pick_host">Выберите сопряжённый компьютер. Для нового компьютера сделайте телефон видимым и добавьте его в настройках Bluetooth компьютера.</string>
-    <string name="gamepad_bluetooth_pair">Сделать видимым</string>
     <string name="gamepad_open">Геймпад</string>
     <string name="gamepad_title">Геймпад для %1$s</string>
     <string name="gamepad_close">Закрыть</string>
@@ -1574,4 +1566,12 @@
     <string name="pc_radio_wifi_off_title">Выключить Wi-Fi на %1$s?</string>
     <string name="pc_radio_wifi_off_text">Если телефон подключён к ПК по Wi-Fi, связь прервётся, и Wi-Fi придётся включить на самом ПК.</string>
     <string name="pc_radio_wifi_off_confirm">Выключить</string>
+    <string name="gamepad_bluetooth_mode">Bluetooth</string>
+    <string name="gamepad_bluetooth_name">Геймпад NectarLink по Bluetooth</string>
+    <string name="gamepad_bluetooth_permission">Требуется доступ к Bluetooth</string>
+    <string name="gamepad_bluetooth_allow">Разрешить устройства поблизости</string>
+    <string name="gamepad_bluetooth_turn_on">Включить Bluetooth</string>
+    <string name="gamepad_bluetooth_unavailable">Геймпад Bluetooth недоступен</string>
+    <string name="gamepad_bluetooth_pick_host">Выберите сопряжённый компьютер. Для нового компьютера сделайте телефон видимым и добавьте его в настройках Bluetooth компьютера.</string>
+    <string name="gamepad_bluetooth_pair">Сделать видимым</string>
 </resources>

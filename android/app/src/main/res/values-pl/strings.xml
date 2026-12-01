@@ -422,14 +422,6 @@
     <string name="remote_air_hold">Przytrzymaj, aby sterować wskaźnikiem na %1$s</string>
     <string name="remote_air_active">Sterowanie wskaźnikiem na %1$s · przechyl telefon lub dotknij, aby kliknąć</string>
     <string name="remote_air_hint">Przytrzymaj pole sterowania i przechyl telefon, aby poruszyć wskaźnikiem · Dotknij pola, aby kliknąć · Przeciągnij dwoma palcami, aby przewijać</string>
-    <string name="gamepad_bluetooth_mode">Bluetooth</string>
-    <string name="gamepad_bluetooth_name">Gamepad Bluetooth NectarLink</string>
-    <string name="gamepad_bluetooth_permission">Wymagany jest dostęp do Bluetooth</string>
-    <string name="gamepad_bluetooth_allow">Zezwól na urządzenia w pobliżu</string>
-    <string name="gamepad_bluetooth_turn_on">Włącz Bluetooth</string>
-    <string name="gamepad_bluetooth_unavailable">Gamepad Bluetooth jest niedostępny</string>
-    <string name="gamepad_bluetooth_pick_host">Wybierz sparowany komputer. Aby dodać nowy, włącz wykrywanie telefonu i dodaj go w ustawieniach Bluetooth komputera.</string>
-    <string name="gamepad_bluetooth_pair">Włącz wykrywanie</string>
     <string name="gamepad_open">Gamepad</string>
     <string name="gamepad_title">Gamepad dla %1$s</string>
     <string name="gamepad_close">Zamknij</string>
@@ -1719,6 +1711,14 @@
     <string name="pc_radio_wifi_off_title">Wyłączyć Wi-Fi komputera %1$s?</string>
     <string name="pc_radio_wifi_off_text">Jeśli ten telefon łączy się z komputerem przez Wi-Fi, połączenie zostanie przerwane i trzeba będzie włączyć Wi-Fi na komputerze.</string>
     <string name="pc_radio_wifi_off_confirm">Wyłącz</string>
+    <string name="gamepad_bluetooth_mode">Bluetooth</string>
+    <string name="gamepad_bluetooth_name">Gamepad Bluetooth NectarLink</string>
+    <string name="gamepad_bluetooth_permission">Wymagany jest dostęp do Bluetooth</string>
+    <string name="gamepad_bluetooth_allow">Zezwól na urządzenia w pobliżu</string>
+    <string name="gamepad_bluetooth_turn_on">Włącz Bluetooth</string>
+    <string name="gamepad_bluetooth_unavailable">Gamepad Bluetooth jest niedostępny</string>
+    <string name="gamepad_bluetooth_pick_host">Wybierz sparowany komputer. Aby dodać nowy, włącz wykrywanie telefonu i dodaj go w ustawieniach Bluetooth komputera.</string>
+    <string name="gamepad_bluetooth_pair">Włącz wykrywanie</string>
 </resources>
 
 

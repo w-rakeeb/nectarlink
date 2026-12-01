@@ -137,6 +137,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        reopenPreviewFromLauncher(intent)
         val core = (application as NectarlinkApplication).core
         val preferences = Preferences(this)
         // One ask at a time: the Discord card waits while the star ask is new.
@@ -199,6 +200,13 @@ class MainActivity : ComponentActivity() {
                         state = state,
                         appearance = appearance,
                         preferences = preferences,
+                        onQuitPreview = {
+                            val stopped = (application as NectarlinkApplication).quitPreview()
+                            lifecycleScope.launch {
+                                stopped.join()
+                                finishAndRemoveTask()
+                            }
+                        },
                         starAskedNow = starAskedNow,
                         requestedRemotePc = requestedRemotePc,
                         requestedRemoteMode = requestedRemoteMode,
@@ -278,6 +286,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        reopenPreviewFromLauncher(intent)
         handlePairingLink(intent)
         handleRemoteIntent(intent)
         handleDeckIntent(intent)
@@ -291,6 +300,12 @@ class MainActivity : ComponentActivity() {
         val rid = intent?.getStringExtra(app.nectarlink.android.diag.ReportNotices.EXTRA_OPEN_REPORTS) ?: return
         intent.removeExtra(app.nectarlink.android.diag.ReportNotices.EXTRA_OPEN_REPORTS)
         app.nectarlink.android.diag.ReportNotices.requestOpen(rid)
+    }
+
+    private fun reopenPreviewFromLauncher(intent: Intent) {
+        if (intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)) {
+            (application as NectarlinkApplication).reopenPreview()
+        }
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
@@ -399,6 +414,7 @@ private fun App(
     state: CoreState,
     appearance: Appearance,
     preferences: Preferences,
+    onQuitPreview: () -> Unit,
     starAskedNow: Boolean,
     requestedRemotePc: String?,
     requestedRemoteMode: RemoteMode,
@@ -1189,6 +1205,7 @@ private fun App(
                                         featuresGuideOpen = true
                                     },
                                     onReportProblem = { reportOpen = true },
+                                    onQuitPreview = onQuitPreview,
                                     highlightTarget = pendingHighlightTarget,
                                     onHighlightConsumed = { pendingHighlightTarget = null },
                                     modifier = Modifier.fillMaxSize(),
