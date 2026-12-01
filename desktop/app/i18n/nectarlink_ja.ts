@@ -8706,6 +8706,26 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
         <translation>写真はコピーできませんでした。Downloads\Nectarlinkにあります。</translation>
     </message>
+    <message>
+        <source>Move incomplete. The phone originals were kept.</source>
+        <translation>移動が完了しませんでした。スマートフォンの元のファイルはそのままです。</translation>
+    </message>
+    <message>
+        <source>Select at most %1 items to move at once.</source>
+        <translation>一度に移動する項目は %1 件まで選択できます。</translation>
+    </message>
+    <message>
+        <source>Moved %1 items to %2.</source>
+        <translation>%1 件を %2 に移動しました。</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Moved %2 of %3 originals to the phone's trash.</source>
+        <translation>%1 に保存しました。元のファイル %3 件のうち %2 件をスマートフォンのゴミ箱に移動しました。</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Check the phone's trash to confirm which originals were moved.</source>
+        <translation>%1 に保存しました。移動した元のファイルはスマートフォンのゴミ箱で確認してください。</translation>
+    </message>
 </context>
 <context>
     <name>PhotosPage</name>
@@ -9003,6 +9023,14 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
         <location filename="../qml/pages/PhotosPage.qml" line="1446"/>
         <source>Select photo</source>
         <translation>写真を選択</translation>
+    </message>
+    <message>
+        <source>Move to PC</source>
+        <translation>PC に移動</translation>
+    </message>
+    <message>
+        <source>Save %1 selected items to %2, then move the originals to the phone's trash.</source>
+        <translation>選択した %1 件を %2 に保存してから、元のファイルをスマートフォンのゴミ箱に移動します。</translation>
     </message>
 </context>
 <context>

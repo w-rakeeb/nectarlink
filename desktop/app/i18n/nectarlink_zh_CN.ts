@@ -8750,6 +8750,26 @@ What it needs
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
         <translation>无法复制照片。它在 Downloads\Nectarlink 中。</translation>
     </message>
+    <message>
+        <source>Move incomplete. The phone originals were kept.</source>
+        <translation>移动未完成。原文件仍保留在手机上。</translation>
+    </message>
+    <message>
+        <source>Select at most %1 items to move at once.</source>
+        <translation>一次最多可选择 %1 项进行移动。</translation>
+    </message>
+    <message>
+        <source>Moved %1 items to %2.</source>
+        <translation>已将 %1 项移动到 %2。</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Moved %2 of %3 originals to the phone's trash.</source>
+        <translation>已保存到 %1。已将 %3 个原文件中的 %2 个移入手机回收站。</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Check the phone's trash to confirm which originals were moved.</source>
+        <translation>已保存到 %1。请查看手机回收站，确认哪些原文件已被移入。</translation>
+    </message>
 </context>
 <context>
     <name>PhotosPage</name>
@@ -9047,6 +9067,14 @@ What it needs
         <location filename="../qml/pages/PhotosPage.qml" line="1446"/>
         <source>Select photo</source>
         <translation>选择照片</translation>
+    </message>
+    <message>
+        <source>Move to PC</source>
+        <translation>移动到电脑</translation>
+    </message>
+    <message>
+        <source>Save %1 selected items to %2, then move the originals to the phone's trash.</source>
+        <translation>将选中的 %1 项保存到 %2，然后将原文件移入手机回收站。</translation>
     </message>
 </context>
 <context>

@@ -8733,6 +8733,26 @@ O que precisa
         <source>The photo couldn&apos;t be copied. It&apos;s in Downloads\Nectarlink.</source>
         <translation>Não foi possível copiar a foto. Ela está em Downloads\Nectarlink.</translation>
     </message>
+    <message>
+        <source>Move incomplete. The phone originals were kept.</source>
+        <translation>A transferência não foi concluída. Os originais foram mantidos no celular.</translation>
+    </message>
+    <message>
+        <source>Select at most %1 items to move at once.</source>
+        <translation>Selecione até %1 itens para mover de uma vez.</translation>
+    </message>
+    <message>
+        <source>Moved %1 items to %2.</source>
+        <translation>%1 itens movidos para %2.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Moved %2 of %3 originals to the phone's trash.</source>
+        <translation>Itens salvos em %1. %2 de %3 originais foram movidos para a lixeira do celular.</translation>
+    </message>
+    <message>
+        <source>Saved to %1. Check the phone's trash to confirm which originals were moved.</source>
+        <translation>Itens salvos em %1. Verifique a lixeira do celular para confirmar quais originais foram movidos.</translation>
+    </message>
 </context>
 <context>
     <name>PhotosPage</name>
@@ -9030,6 +9050,14 @@ O que precisa
         <location filename="../qml/pages/PhotosPage.qml" line="1446"/>
         <source>Select photo</source>
         <translation>Selecionar foto</translation>
+    </message>
+    <message>
+        <source>Move to PC</source>
+        <translation>Mover para o PC</translation>
+    </message>
+    <message>
+        <source>Save %1 selected items to %2, then move the originals to the phone's trash.</source>
+        <translation>Salvar %1 itens selecionados em %2 e depois mover os originais para a lixeira do celular.</translation>
     </message>
 </context>
 <context>
