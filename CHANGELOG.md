@@ -809,6 +809,14 @@ Brazilian Portuguese and Indonesian.
 
 ### Fixed
 
+- **The PC's call notification is in the app's language.** Its buttons (Answer, Decline, Silence,
+  Mute, Speaker, End) and the line under the caller stayed in English. So did a few other
+  notification buttons and lines, such as Accept and Decline on a file someone wants to send, Save
+  and Copy on a new photo, Cancel on a send and Update on a new version
+  ([#856](https://github.com/thtbee/nectarlink/issues/856)).
+- **A phone crash around calls on some phones.** On some phones (an Honor with Android 16 among
+  them) Android's list of calls could fail when NectarLink read it, and the app closed; it now
+  treats that as no call ([#861](https://github.com/thtbee/nectarlink/issues/861)).
 - **Typing on a mirrored phone stays in the field it's meant for.** Letters typed right after Tab
   or Enter could bring the last field's text along, so a user name landed in the password box or
   a sent chat message came back, and with Elevated on, an accented letter could erase the letters
