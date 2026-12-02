@@ -11,6 +11,7 @@ Changes maintained by [Wrakeeb](https://github.com/w-rakeeb) in this NectarLink 
 | Change | What landed | Status |
 | --- | --- | --- |
 | Android Home Now playing controls | A chevron folds the card, and **Settings › Appearance › Show Now playing on Home** keeps it enabled by default and lets you turn it off. The individual device players stay available. Labels are translated into all 12 supported Android languages. | The upstream Android checks passed, and the controls were tested on a OnePlus 15. [Upstream PR #902](https://github.com/thtbee/nectarlink/pull/902) |
+| Windows portrait monitor sharing | Send the Windows monitor in its configured orientation so the Android inline and full-screen views are upright and the remote pointer lines up. | Windows CI and live capture passed. The portrait display was tested on a OnePlus 15. [Upstream PR #906](https://github.com/thtbee/nectarlink/pull/906) |
 
 ### 2026-12-01
 
