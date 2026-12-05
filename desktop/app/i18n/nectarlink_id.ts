@@ -17013,8 +17013,8 @@ Kebutuhannya
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="157"/>
-        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
-        <translation>Gunakan kata sandi akun Microsoft atau akun Windows lokal, sesuai dengan cara Anda masuk. PIN Windows Hello tidak bisa digunakan di sini.</translation>
+        <source>Use your Windows sign-in password. If you use a Microsoft account, enter its password. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Gunakan kata sandi untuk masuk ke Windows. Jika menggunakan akun Microsoft, masukkan kata sandi akun itu. PIN Windows Hello tidak bisa digunakan di sini.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>

@@ -17193,8 +17193,8 @@ Wymagania
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="157"/>
-        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
-        <translation>Użyj hasła do konta Microsoft lub lokalnego konta Windows, zależnie od sposobu logowania. Kod PIN funkcji Windows Hello tutaj nie zadziała.</translation>
+        <source>Use your Windows sign-in password. If you use a Microsoft account, enter its password. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Użyj hasła do logowania w systemie Windows. Jeśli korzystasz z konta Microsoft, wpisz jego hasło. Kod PIN funkcji Windows Hello tutaj nie zadziała.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>

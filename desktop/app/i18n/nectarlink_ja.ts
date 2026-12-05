@@ -17093,8 +17093,8 @@ Windows のあらゆるアプリからスマートフォンのカメラを起動
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="157"/>
-        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
-        <translation>サインイン方法に応じて、Microsoft アカウントまたは Windows のローカル アカウントのパスワードを使用してください。Windows Hello の PIN はここでは使えません。</translation>
+        <source>Use your Windows sign-in password. If you use a Microsoft account, enter its password. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Windows へのサインイン用パスワードを使用してください。Microsoft アカウントを使用している場合は、そのパスワードを入力してください。Windows Hello の PIN はここでは使えません。</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>

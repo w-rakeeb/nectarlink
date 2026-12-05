@@ -17110,8 +17110,8 @@ Nó cần gì
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="157"/>
-        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
-        <translation>Hãy dùng mật khẩu tài khoản Microsoft hoặc tài khoản Windows cục bộ, tùy theo cách bạn đăng nhập. Mã PIN Windows Hello không dùng được ở đây.</translation>
+        <source>Use your Windows sign-in password. If you use a Microsoft account, enter its password. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Dùng mật khẩu đăng nhập Windows. Nếu bạn dùng tài khoản Microsoft, hãy nhập mật khẩu của tài khoản đó. Mã PIN Windows Hello không dùng được ở đây.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>

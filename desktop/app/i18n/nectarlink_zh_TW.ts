@@ -17140,8 +17140,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="157"/>
-        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
-        <translation>請依照登入方式，使用 Microsoft 帳戶密碼或本機 Windows 帳戶密碼。這裡無法使用 Windows Hello PIN。</translation>
+        <source>Use your Windows sign-in password. If you use a Microsoft account, enter its password. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>請使用登入 Windows 的密碼。如果你使用 Microsoft 帳戶，請輸入該帳戶的密碼。這裡無法使用 Windows Hello PIN。</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>

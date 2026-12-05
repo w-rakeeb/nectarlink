@@ -17146,8 +17146,8 @@ O que precisa
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="157"/>
-        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
-        <translation>Use a senha da sua conta Microsoft ou da sua conta local do Windows, conforme a forma como você entra. O PIN do Windows Hello não funciona aqui.</translation>
+        <source>Use your Windows sign-in password. If you use a Microsoft account, enter its password. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Use a senha que você usa para entrar no Windows. Se você usa uma conta Microsoft, digite a senha dessa conta. O PIN do Windows Hello não funciona aqui.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>

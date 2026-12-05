@@ -17141,8 +17141,8 @@ Neler gerekir
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="157"/>
-        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
-        <translation>Oturum açma yönteminize göre Microsoft hesabınızın veya yerel Windows hesabınızın parolasını kullanın. Windows Hello PIN’iniz burada çalışmaz.</translation>
+        <source>Use your Windows sign-in password. If you use a Microsoft account, enter its password. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Windows oturum açma parolanızı kullanın. Microsoft hesabı kullanıyorsanız bu hesabın parolasını girin. Windows Hello PIN’iniz burada çalışmaz.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>

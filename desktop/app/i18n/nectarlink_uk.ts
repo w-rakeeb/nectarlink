@@ -17080,8 +17080,8 @@ What it needs
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="157"/>
-        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
-        <translation>Використовуйте пароль облікового запису Microsoft або локального облікового запису Windows залежно від способу входу. PIN-код Windows Hello тут не працює.</translation>
+        <source>Use your Windows sign-in password. If you use a Microsoft account, enter its password. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Використовуйте пароль для входу у Windows. Якщо ви користуєтеся обліковим записом Microsoft, введіть його пароль. PIN-код Windows Hello тут не працює.</translation>
     </message>
     <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>
