@@ -17133,6 +17133,11 @@ Qué necesitas
         <translation>Windows no lo permitió. Desactívalo y vuelve a activarlo para intentarlo de nuevo.</translation>
     </message>
     <message>
+        <location filename="../qml/components/UnlockExtra.qml" line="157"/>
+        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Usa la contraseña de tu cuenta de Microsoft o de tu cuenta local de Windows, según cómo inicies sesión. El PIN de Windows Hello no funciona aquí.</translation>
+    </message>
+    <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>
         <source>Set up for this Windows account. Type the password again here if you change it.</source>
         <translation>Configurado para esta cuenta de Windows. Si cambias la contraseña, vuelve a escribirla aquí.</translation>

@@ -16393,6 +16393,11 @@ What it needs
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../../qml/components/UnlockExtra.qml" line="157"/>
+        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../qml/components/UnlockExtra.qml" line="153"/>
         <source>Set up for this Windows account. Type the password again here if you change it.</source>
         <translation type="unfinished"></translation>

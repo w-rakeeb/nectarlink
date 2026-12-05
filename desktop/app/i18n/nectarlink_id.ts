@@ -17012,6 +17012,11 @@ Kebutuhannya
         <translation>Windows tidak mengizinkannya. Matikan lalu nyalakan lagi untuk mencoba ulang.</translation>
     </message>
     <message>
+        <location filename="../qml/components/UnlockExtra.qml" line="157"/>
+        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Gunakan kata sandi akun Microsoft atau akun Windows lokal, sesuai dengan cara Anda masuk. PIN Windows Hello tidak bisa digunakan di sini.</translation>
+    </message>
+    <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>
         <source>Set up for this Windows account. Type the password again here if you change it.</source>
         <translation>Disiapkan untuk akun Windows ini. Ketik ulang kata sandinya di sini jika Anda menggantinya.</translation>

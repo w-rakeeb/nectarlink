@@ -17109,6 +17109,11 @@ Nó cần gì
         <translation>Windows không cho phép. Hãy tắt rồi bật lại để thử lần nữa.</translation>
     </message>
     <message>
+        <location filename="../qml/components/UnlockExtra.qml" line="157"/>
+        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Hãy dùng mật khẩu tài khoản Microsoft hoặc tài khoản Windows cục bộ, tùy theo cách bạn đăng nhập. Mã PIN Windows Hello không dùng được ở đây.</translation>
+    </message>
+    <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>
         <source>Set up for this Windows account. Type the password again here if you change it.</source>
         <translation>Đã thiết lập cho tài khoản Windows này. Nếu đổi mật khẩu, hãy nhập lại ở đây.</translation>

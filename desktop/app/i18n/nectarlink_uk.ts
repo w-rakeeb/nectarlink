@@ -17079,6 +17079,11 @@ What it needs
         <translation>Windows не дозволила. Вимкніть і ввімкніть, щоб спробувати ще раз.</translation>
     </message>
     <message>
+        <location filename="../qml/components/UnlockExtra.qml" line="157"/>
+        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>Використовуйте пароль облікового запису Microsoft або локального облікового запису Windows залежно від способу входу. PIN-код Windows Hello тут не працює.</translation>
+    </message>
+    <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>
         <source>Set up for this Windows account. Type the password again here if you change it.</source>
         <translation>Налаштовано для цього облікового запису Windows. Якщо зміните пароль, введіть його тут знову.</translation>

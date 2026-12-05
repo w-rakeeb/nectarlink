@@ -17139,6 +17139,11 @@ What it needs
         <translation>Windows 不允许。请关闭后再打开重试。</translation>
     </message>
     <message>
+        <location filename="../qml/components/UnlockExtra.qml" line="157"/>
+        <source>Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won&apos;t work here.</source>
+        <translation>请根据登录方式，使用 Microsoft 帐户密码或本地 Windows 帐户密码。此处无法使用 Windows Hello PIN。</translation>
+    </message>
+    <message>
         <location filename="../qml/components/UnlockExtra.qml" line="153"/>
         <source>Set up for this Windows account. Type the password again here if you change it.</source>
         <translation>已为此 Windows 账户设置。如果更改了密码，请在这里重新输入。</translation>

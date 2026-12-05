@@ -151,9 +151,10 @@ Column {
             wrapMode: Text.WordWrap
             role: "bodySmall"
             muted: true
-            text: unlockSetup.done
+            text: (unlockSetup.done
                 ? qsTranslate("SettingsPage", "Set up for this Windows account. Type the password again here if you change it.")
-                : qsTranslate("SettingsPage", "Type this account's Windows password once. It's kept locked with a key only the phone has, and the phone asks for your fingerprint every time.")
+                : qsTranslate("SettingsPage", "Type this account's Windows password once. It's kept locked with a key only the phone has, and the phone asks for your fingerprint every time."))
+                + "\n" + qsTranslate("SettingsPage", "Use your Microsoft account password or your local Windows account password, depending on how you sign in. Your Windows Hello PIN won't work here.")
         }
         Row {
             spacing: 8
